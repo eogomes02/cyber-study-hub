@@ -1,0 +1,9 @@
+ID,Hora,Conta,Tipo
+P1,08:08,lua,ok
+P2,08:09,lua,falha
+P3,08:60,sol,ok
+P4,08:11,,falha
+P5,08:12,sol,pausa
+P6,08:13,sol,falha
+P7,08:14,sol,ok
+

@@ -1,0 +1,6 @@
+2026-11-01T10:00:00Z host=lab-01 user=analyst event=login_failed src=192.0.2.24
+2026-11-01T10:00:14Z host=lab-01 user=analyst event=login_failed src=192.0.2.24
+2026-11-01T10:02:00Z host=lab-01 user=analyst event=login_success src=192.0.2.24
+2026-11-01T10:03:12Z host=lab-01 user=analyst event=process_start name=backup-tool.exe
+2026-11-01T10:03:30Z host=lab-01 user=analyst event=process_start name=unknown-demo.exe
+

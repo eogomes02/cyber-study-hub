@@ -1,0 +1,8 @@
+ID,Data e hora,Fuso,Observação
+I1,04/04 23:29,−03:00,Fila normal
+I2,04/04 23:30,−03:00,Envio pendente
+I3,05/04 02:32,Z,Consulta falhou
+I4,05/04 04:34,+02:00,Novo chamado
+I5,05/04 02:35,Z,Consulta concluída
+I6,05/04 02:33,Ausente,Aviso recebido
+

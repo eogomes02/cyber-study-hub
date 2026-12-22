@@ -1,0 +1,5 @@
+This is a synthetic training file.
+Owner: learner
+Group: study
+Content contains no personal or system data.
+

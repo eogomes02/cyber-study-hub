@@ -1,0 +1,641 @@
+{
+  "AWS básico": [
+    {
+      "question": "O que a autenticação multifator (MFA) acrescenta à conta?",
+      "options": [
+        "Uma cópia automática dos dados",
+        "A remoção das políticas do IAM",
+        "Uma segunda verificação além da senha",
+        "A desativação dos registros de auditoria"
+      ],
+      "correct": 2,
+      "explanation": "MFA exige outro fator de verificação, reduzindo o risco de uma senha comprometida bastar para entrar.",
+      "id": "q-151b2734a300",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Qual é a melhor regra ao criar uma política de acesso para uma tarefa?",
+      "options": [
+        "Conceder todas as permissões para evitar bloqueios",
+        "Compartilhar a chave da conta com a equipe",
+        "Usar a conta raiz para tarefas rotineiras",
+        "Conceder somente ações e recursos necessários"
+      ],
+      "correct": 3,
+      "explanation": "O princípio do menor privilégio limita o acesso ao necessário para aquela função.",
+      "id": "q-21272ccf3369",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Para que serve o AWS CloudTrail no plano de estudo?",
+      "options": [
+        "Substituir o MFA",
+        "Criptografar todo o tráfego de rede automaticamente",
+        "Impedir qualquer erro de configuração",
+        "Registrar atividades e chamadas de API na conta"
+      ],
+      "correct": 3,
+      "explanation": "CloudTrail registra atividade da conta, útil para auditoria e investigação.",
+      "id": "q-f042729dda1d",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que um alerta de orçamento faz por padrão?",
+      "options": [
+        "Garante que a conta será encerrada ao atingir o valor",
+        "Apaga automaticamente recursos sem uso",
+        "Avisa que o gasto se aproximou de um limite configurado",
+        "Substitui a revisão de custos"
+      ],
+      "correct": 2,
+      "explanation": "Um alerta ajuda a acompanhar gastos; não presuma que ele interrompe serviços, a menos que uma automação separada tenha sido configurada.",
+      "id": "q-3fdbd2787db9",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Comparativo cloud": [
+    {
+      "question": "No Azure, qual serviço é central para identidades e acesso?",
+      "options": [
+        "Azure Activity Log",
+        "Azure Monitor Metrics",
+        "Microsoft Entra ID",
+        "Microsoft Defender for Cloud Apps"
+      ],
+      "correct": 2,
+      "explanation": "Microsoft Entra ID é o serviço de identidade usado para usuários, grupos e acesso a recursos.",
+      "id": "q-823795178408",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que significa responsabilidade compartilhada na nuvem?",
+      "options": [
+        "O provedor assume toda a segurança do conteúdo do cliente",
+        "O cliente precisa proteger fisicamente os data centers",
+        "O provedor e o cliente têm responsabilidades de segurança que variam pelo serviço",
+        "Todos os controles são idênticos em AWS e Azure"
+      ],
+      "correct": 2,
+      "explanation": "A divisão muda conforme o tipo de serviço. A configuração de identidades, dados e recursos do cliente continua exigindo atenção.",
+      "id": "q-3bd16be9e669",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Qual comparação entre AWS IAM e Microsoft Entra é mais útil?",
+      "options": [
+        "Comparar apenas os nomes dos produtos",
+        "Assumir que toda política tem sintaxe intercambiável",
+        "Escolher o que tiver mais permissões prontas",
+        "Comparar identidades, funções, políticas e escopos de acesso"
+      ],
+      "correct": 3,
+      "explanation": "Compare como cada plataforma representa identidades, funções e limites de acesso; não copie políticas entre provedores sem adaptação.",
+      "id": "q-ad105eb0bdd3",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Para investigar uma alteração administrativa em um recurso de nuvem, qual fonte é um bom ponto de partida?",
+      "options": [
+        "Uma captura de tela do desktop do usuário",
+        "O histórico do navegador sem contexto",
+        "O registro de atividade/auditoria do provedor",
+        "Apenas a lista atual de recursos"
+      ],
+      "correct": 2,
+      "explanation": "Registros de atividade ajudam a identificar operações, atores e horários. Preserve o contexto e valide os campos disponíveis.",
+      "id": "q-e3ce1f62770d",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Currículo e candidatura": [
+    {
+      "question": "Como descrever uma certificação que você ainda não concluiu?",
+      "options": [
+        "Não declarar que foi obtida; informar estudos em andamento com clareza",
+        "Listá-la como obtida para chamar atenção",
+        "Usar o logotipo da certificação sem texto",
+        "Omitir a data e deixar o recrutador presumir"
+      ],
+      "correct": 0,
+      "explanation": "O plano pede honestidade sobre certificações. Diferencie preparação, inscrição e aprovação.",
+      "id": "q-cc9bcf8f873a",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Antes de publicar uma evidência de laboratório, o que deve ser revisado?",
+      "options": [
+        "Somente a cor da captura de tela",
+        "E-mails, tokens, IDs de conta e outros dados identificáveis",
+        "Apenas o nome do repositório",
+        "Nada, se o laboratório for gratuito"
+      ],
+      "correct": 1,
+      "explanation": "Redija dados pessoais, identificadores de conta, credenciais e informações que não precisam estar públicas.",
+      "id": "q-57a4b0e1166b",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que torna um projeto de portfólio mais demonstrável?",
+      "options": [
+        "Uma lista de ferramentas sem contexto",
+        "Um print sem explicar o que foi observado",
+        "Objetivo, ambiente, método, resultado e limitações documentados",
+        "Um texto copiado de um tutorial"
+      ],
+      "correct": 2,
+      "explanation": "Um bom registro permite entender o que você fez, em qual escopo e o que consegue concluir a partir da evidência.",
+      "id": "q-73484cd8648f",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Em uma entrevista, qual resposta demonstra melhor domínio de um laboratório?",
+      "options": [
+        "Explicar decisões, evidências, limites e o que faria diferente",
+        "Dizer que a ferramenta encontrou uma ameaça sem mostrar dados",
+        "Afirmar que o resultado prova a identidade do atacante",
+        "Recitar um write-up sem relacionar com o próprio trabalho"
+      ],
+      "correct": 0,
+      "explanation": "Relacione método e evidência, reconheça incertezas e explique decisões próprias.",
+      "id": "q-aa3dd2a801d1",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Detecção e SIEM": [
+    {
+      "question": "Qual é um objetivo comum de um SIEM?",
+      "options": [
+        "Substituir todas as fontes de log",
+        "Reunir e relacionar eventos de várias fontes para apoiar detecção e investigação",
+        "Garantir que todo alerta seja verdadeiro",
+        "Bloquear automaticamente qualquer conexão"
+      ],
+      "correct": 1,
+      "explanation": "Um SIEM centraliza e correlaciona eventos; a qualidade depende da telemetria, regras e validação.",
+      "id": "q-b8bb8160e2cc",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que o MITRE ATT&CK organiza?",
+      "options": [
+        "Uma lista de vulnerabilidades corrigidas automaticamente",
+        "Um produto de firewall",
+        "Uma garantia de que um alerta é malicioso",
+        "Táticas e técnicas observadas em comportamentos adversários"
+      ],
+      "correct": 3,
+      "explanation": "ATT&CK é uma base de conhecimento de táticas e técnicas. O mapeamento ajuda a descrever comportamentos, mas não confirma sozinho um incidente.",
+      "id": "q-6f68b1644327",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Como validar uma regra de detecção durante o estudo?",
+      "options": [
+        "Testar em uma rede de terceiros sem avisar",
+        "Ativar a regra em produção sem observar o impacto",
+        "Executar um teste benigno e autorizado em laboratório isolado e verificar os eventos gerados",
+        "Criar um alerta e presumir que está correto"
+      ],
+      "correct": 2,
+      "explanation": "Use um cenário autorizado, controlado e documentado; compare o comportamento esperado com os logs recebidos.",
+      "id": "q-6f371ba49bdb",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Uma regra dispara em atividade legítima conhecida. Como classificar esse resultado?",
+      "options": [
+        "Prova de comprometimento",
+        "Falha do sistema operacional",
+        "Confirmação da identidade do usuário",
+        "Possível falso positivo que deve ser investigado e ajustado com evidência"
+      ],
+      "correct": 3,
+      "explanation": "Um alerta é um sinal para análise. Verifique contexto antes de classificar e ajuste a regra sem perder cobertura útil.",
+      "id": "q-3660b5f3f468",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Fundamentos de segurança": [
+    {
+      "question": "Quais objetivos compõem a tríade CIA?",
+      "options": [
+        "Confidencialidade, integridade e disponibilidade",
+        "Controle, investigação e acesso",
+        "Criptografia, identidade e auditoria",
+        "Conformidade, isolamento e autenticação"
+      ],
+      "correct": 0,
+      "explanation": "A tríade CIA organiza objetivos de proteção: quem acessa, se os dados permanecem corretos e se estão disponíveis.",
+      "id": "q-5660e3c386ad",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Por que combinar controles diferentes pode ser útil?",
+      "options": [
+        "Uma camada pode reduzir o impacto quando outra falha",
+        "Cada controle elimina todas as ameaças",
+        "Mais controles dispensam monitoramento",
+        "Um único controle sempre cobre todas as etapas"
+      ],
+      "correct": 0,
+      "explanation": "Defesa em profundidade combina medidas preventivas, de detecção e resposta para reduzir dependência de um único controle.",
+      "id": "q-d970af78259e",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Qual é uma boa prática ao instalar atualizações de segurança?",
+      "options": [
+        "Usar fontes confiáveis e verificar o resultado no sistema",
+        "Baixar qualquer pacote que prometa corrigir o problema",
+        "Desativar atualizações depois da instalação",
+        "Executar todos os scripts encontrados na internet"
+      ],
+      "correct": 0,
+      "explanation": "Atualizações ajudam a corrigir falhas conhecidas; use fontes oficiais e confira se a instalação ocorreu como esperado.",
+      "id": "q-973d21b9f002",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Você recebe um e-mail inesperado pedindo para entrar em uma conta. O que fazer?",
+      "options": [
+        "Acessar o serviço por um endereço conhecido e verificar o pedido por canal confiável",
+        "Abrir o link para ver se parece legítimo",
+        "Responder com a senha para confirmar a identidade",
+        "Encaminhar o anexo para sua VM pessoal"
+      ],
+      "correct": 0,
+      "explanation": "Evite links e anexos inesperados. Verifique a solicitação pelo aplicativo ou endereço conhecido da organização.",
+      "id": "q-da330b5f16c7",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Hardening": [
+    {
+      "question": "Qual abordagem é mais segura ao aplicar uma configuração de hardening?",
+      "options": [
+        "Aplicar todas as recomendações sem revisar o ambiente",
+        "Desativar serviços sem saber quem depende deles",
+        "Ignorar impacto operacional",
+        "Registrar a configuração atual, testar mudanças e comparar o resultado"
+      ],
+      "correct": 3,
+      "explanation": "Compare antes e depois em um ambiente controlado e avalie efeitos sobre serviços necessários.",
+      "id": "q-0d148e237115",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Como usar um benchmark de segurança, como o CIS Benchmark?",
+      "options": [
+        "Como referência que precisa ser revisada para o ambiente e a versão",
+        "Como comando que corrige tudo sem risco",
+        "Como substituto de inventário e teste",
+        "Como prova de que o host está invulnerável"
+      ],
+      "correct": 0,
+      "explanation": "Benchmarks ajudam a orientar configurações. Revise aplicabilidade, versão e impacto antes de implementar.",
+      "id": "q-c60955bf6552",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Uma configuração recomendada não pode ser aplicada por requisito do serviço. O que registrar?",
+      "options": [
+        "Nada; exceções não precisam de controle",
+        "Uma senha para compensar",
+        "Apenas que o benchmark falhou",
+        "Justificativa, risco, responsável e prazo de revisão da exceção"
+      ],
+      "correct": 3,
+      "explanation": "Uma exceção documentada mantém visível o motivo, o risco aceito e quando a decisão deve ser reavaliada.",
+      "id": "q-203ea95dc273",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Qual mudança costuma reduzir a superfície de ataque de um host?",
+      "options": [
+        "Remover serviços e acessos que não são necessários, após avaliar dependências",
+        "Criar contas administrativas extras",
+        "Abrir portas para facilitar testes",
+        "Desabilitar logs para reduzir uso de disco"
+      ],
+      "correct": 0,
+      "explanation": "Reduza componentes e permissões desnecessários sem interromper funções legítimas; registre e valide as mudanças.",
+      "id": "q-4f520d3f2d54",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Linux, Git, primeiros passos": [
+    {
+      "question": "Para que serve um snapshot de VM no plano?",
+      "options": [
+        "Guardar uma cópia externa e independente de todos os dados",
+        "Proteger contra falha física do disco do host",
+        "Voltar rapidamente a um estado anterior de laboratório; não substitui backup",
+        "Substituir atualizações do sistema"
+      ],
+      "correct": 2,
+      "explanation": "Snapshot ajuda a reverter a VM, mas depende do mesmo ambiente e não é estratégia de backup.",
+      "id": "q-ad10ca68ba72",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Quando usar sudo?",
+      "options": [
+        "Somente para comandos que realmente precisam de privilégio administrativo",
+        "Em todos os comandos para evitar erros de permissão",
+        "Para executar scripts desconhecidos mais rápido",
+        "Para contornar qualquer aviso do sistema"
+      ],
+      "correct": 0,
+      "explanation": "Privilégios elevados ampliam o impacto de erros. Entenda o comando e use sudo apenas quando necessário.",
+      "id": "q-f96a21da7c56",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que fazer se uma chave ou senha foi enviada para um repositório Git?",
+      "options": [
+        "Apagar a linha na próxima versão e considerar resolvido",
+        "Tornar o repositório privado sem mudar a credencial",
+        "Esperar para ver se alguém usa",
+        "Revogar ou rotacionar a credencial e remover o segredo do histórico conforme o procedimento"
+      ],
+      "correct": 3,
+      "explanation": "Considere a credencial exposta. Remover o texto do arquivo atual não invalida o segredo que já foi publicado.",
+      "id": "q-94da20a6abb8",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Em permissões Unix, o que significa o modo 640?",
+      "options": [
+        "Dono lê/escreve; grupo lê; outros sem acesso",
+        "Todos podem ler e escrever",
+        "Dono executa; grupo e outros leem",
+        "Dono lê; grupo escreve; outros executam"
+      ],
+      "correct": 0,
+      "explanation": "Os dígitos correspondem a dono, grupo e outros; 6 é leitura/escrita, 4 é leitura e 0 é sem permissões.",
+      "id": "q-d4a6ff5949a9",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Projeto principal": [
+    {
+      "question": "Antes de simular uma cadeia ataque → detecção → resposta, o que definir?",
+      "options": [
+        "Somente a ferramenta que será usada",
+        "Escopo autorizado, ambiente isolado, ações e condições para interromper o teste",
+        "Uma lista de IPs aleatórios para testar",
+        "Como esconder o teste da equipe"
+      ],
+      "correct": 1,
+      "explanation": "Escopo e autorização devem estar claros antes do exercício; mantenha o teste isolado e com limites definidos.",
+      "id": "q-5e8eff5443b2",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que uma demonstração defensiva deve mostrar?",
+      "options": [
+        "Evento gerado, sinal observado, regra ou decisão de detecção e resposta",
+        "Apenas a execução de uma ferramenta ofensiva",
+        "Uma captura de tela sem horário ou contexto",
+        "Uma conclusão sem evidência"
+      ],
+      "correct": 0,
+      "explanation": "Conecte a atividade autorizada à telemetria, à detecção e à ação defensiva observável.",
+      "id": "q-97f072c317b0",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que registrar para tornar o projeto reproduzível?",
+      "options": [
+        "Somente a conclusão",
+        "Ambiente, escopo, passos, versões, resultados e limitações",
+        "Credenciais e tokens usados no laboratório",
+        "Dados pessoais que apareceram nos logs"
+      ],
+      "correct": 1,
+      "explanation": "Documentação útil permite reproduzir o trabalho sem revelar segredos e sem exagerar o que os dados demonstram.",
+      "id": "q-095c4875cc21",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Como tratar dados reais encontrados durante um laboratório?",
+      "options": [
+        "Copiar para o portfólio como evidência",
+        "Enviar para um serviço público de análise",
+        "Continuar a coleta para entender melhor",
+        "Parar, seguir o procedimento autorizado e não divulgar os dados"
+      ],
+      "correct": 3,
+      "explanation": "Se o exercício sair do escopo ou revelar dados reais, interrompa e siga o processo de comunicação autorizado.",
+      "id": "q-fba3a3915cae",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Python mínimo + Projeto 1": [
+    {
+      "question": "Qual é uma forma segura de tratar linhas de um auth.log?",
+      "options": [
+        "Executar o conteúdo do log como código",
+        "Usar eval para converter cada linha",
+        "Interpretar o conteúdo como texto e extrair campos esperados",
+        "Confiar que toda linha tem o formato perfeito"
+      ],
+      "correct": 2,
+      "explanation": "Logs são entrada não confiável. Faça parsing com validação e nunca execute seu conteúdo como código.",
+      "id": "q-0660e0e654d5",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que um detector simples de tentativas repetidas pode contar?",
+      "options": [
+        "Todas as conexões como ataques confirmados",
+        "Somente nomes de usuários sem horário",
+        "Falhas agrupadas por usuário ou origem dentro de uma janela de tempo definida",
+        "Senhas encontradas no arquivo"
+      ],
+      "correct": 2,
+      "explanation": "Defina campos e janela temporal, então sinalize padrões para revisão. Um padrão não prova sozinho que houve comprometimento.",
+      "id": "q-f7eb33f40d73",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Que conjunto de testes é útil para um parser de logs?",
+      "options": [
+        "Linhas válidas, campos ausentes, formatos inesperados e arquivo vazio",
+        "Apenas um exemplo copiado da documentação",
+        "Somente um arquivo de produção",
+        "Nenhum teste se o script roda uma vez"
+      ],
+      "correct": 0,
+      "explanation": "Casos variados ajudam a identificar falhas de parsing antes de usar o resultado em uma análise.",
+      "id": "q-bc650dd4e6a1",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Como reduzir exposição ao compartilhar resultados do detector?",
+      "options": [
+        "Publicar o log inteiro para demonstrar transparência",
+        "Anexar o arquivo original sem revisão",
+        "Incluir tokens para que a análise possa ser repetida",
+        "Remover credenciais, dados pessoais e detalhes que identifiquem usuários"
+      ],
+      "correct": 3,
+      "explanation": "Compartilhe a evidência mínima necessária e redija segredos e dados pessoais.",
+      "id": "q-e8e70870fe58",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Redes": [
+    {
+      "question": "O que um PCAP pode mostrar mesmo quando o conteúdo da aplicação está criptografado?",
+      "options": [
+        "Metadados como endereços, portas, horários e volumes, conforme a captura",
+        "Sempre o texto completo das mensagens",
+        "A identidade real de cada pessoa",
+        "A intenção do usuário sem contexto"
+      ],
+      "correct": 0,
+      "explanation": "Criptografia protege o conteúdo, mas parte dos metadados de rede pode continuar observável. Não conclua além da evidência.",
+      "id": "q-711edfc73fba",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que o DNS faz principalmente?",
+      "options": [
+        "Criptografa todo o tráfego web",
+        "Substitui o roteamento IP",
+        "Confirma que um domínio é confiável",
+        "Resolve nomes para registros usados por clientes, como endereços IP"
+      ],
+      "correct": 3,
+      "explanation": "DNS fornece registros para nomes. A resolução de um domínio não significa que o destino seja seguro.",
+      "id": "q-0e1881b51db4",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Qual é o limite para uma varredura Nmap de estudo?",
+      "options": [
+        "Qualquer endereço público que responda",
+        "Redes vizinhas se o teste for rápido",
+        "Sistemas e intervalos explicitamente autorizados",
+        "Endereços que aparecem em um PCAP"
+      ],
+      "correct": 2,
+      "explanation": "Faça varreduras apenas dentro do escopo autorizado e documente exatamente o alvo e a finalidade.",
+      "id": "q-e11959e2c871",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que deve acompanhar um relatório de captura?",
+      "options": [
+        "Uma lista de IPs sem interpretação",
+        "Origem/destino, protocolo, portas, contexto e o que não é possível concluir",
+        "A senha da rede analisada",
+        "A afirmação de que cada conexão é maliciosa"
+      ],
+      "correct": 1,
+      "explanation": "Explique a evidência e suas limitações; uma captura isolada pode não responder quem iniciou uma ação ou por quê.",
+      "id": "q-825337fcb285",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ],
+  "Resposta a incidentes": [
+    {
+      "question": "Ao encontrar evidência relevante, qual é uma boa primeira preocupação?",
+      "options": [
+        "Alterar o sistema antes de registrar o estado",
+        "Apagar eventos para evitar novos alertas",
+        "Preservar registros e contexto, anotando horários e ações",
+        "Publicar os indicadores imediatamente"
+      ],
+      "correct": 2,
+      "explanation": "Preserve evidências e documente ações para manter contexto e apoiar a análise.",
+      "id": "q-c6be5c0a279f",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Para que serve contenção em uma resposta a incidente?",
+      "options": [
+        "Limitar o impacto enquanto a investigação e a recuperação continuam",
+        "Provar quem causou o incidente",
+        "Substituir a coleta de evidências",
+        "Garantir que o incidente não volte"
+      ],
+      "correct": 0,
+      "explanation": "Contenção reduz a propagação/impacto. A ação deve seguir o plano e considerar efeitos no negócio e na evidência.",
+      "id": "q-a9c8382780fb",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "Um indicador de comprometimento isolado permite atribuir o incidente a um grupo?",
+      "options": [
+        "Sim, qualquer IP identifica um atacante",
+        "Não; indicadores precisam de contexto e não provam atribuição sozinhos",
+        "Sim, se o nome do arquivo parecer conhecido",
+        "Não, indicadores nunca são úteis"
+      ],
+      "correct": 1,
+      "explanation": "Indicadores ajudam a investigar, mas podem ser compartilhados, reaproveitados ou falsificados. Atribuição exige evidências adicionais.",
+      "id": "q-bd63ee202cf8",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    },
+    {
+      "question": "O que uma linha do tempo de incidente deve priorizar?",
+      "options": [
+        "Opiniões sem fonte",
+        "Somente a hora em que o analista abriu o caso",
+        "Conclusões sem registrar incerteza",
+        "Eventos observados, fonte, horário e distinção entre fato e hipótese"
+      ],
+      "correct": 3,
+      "explanation": "Separe fatos observados de hipóteses e registre a origem dos dados e limitações temporais.",
+      "id": "q-a27804685a0c",
+      "difficulty": "Aplicação",
+      "wrongExplanation": "Compare a resposta escolhida com a evidência descrita e identifique qual conceito da explicação não foi aplicado."
+    }
+  ]
+}
+

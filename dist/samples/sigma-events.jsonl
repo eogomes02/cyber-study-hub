@@ -1,0 +1,4 @@
+{"Timestamp":"2026-11-01T09:10:00Z","EventID":1,"Image":"C:\\Windows\\System32\\whoami.exe","ParentImage":"C:\\Windows\\explorer.exe","User":"LAB\\Learner"}
+{"Timestamp":"2026-11-01T09:10:10Z","EventID":1,"Image":"C:\\Windows\\System32\\notepad.exe","ParentImage":"C:\\Windows\\explorer.exe","User":"LAB\\Learner"}
+{"Timestamp":"2026-11-01T09:11:00Z","EventID":1,"Image":"C:\\Windows\\System32\\whoami.exe","ParentImage":"C:\\Windows\\System32\\cmd.exe","User":"LAB\\Learner"}
+

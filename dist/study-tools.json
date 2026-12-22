@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-05",
+  "flashcards": [
+    {
+      "id": "least-privilege",
+      "front": "O que é menor privilégio?",
+      "back": "Conceder somente permissões necessárias à função e revisá-las.",
+      "category": "Identidade",
+      "tags": [
+        "hardening"
+      ]
+    },
+    {
+      "id": "authn-authz",
+      "front": "Autenticação vs autorização",
+      "back": "Autenticação verifica identidade; autorização decide operações permitidas.",
+      "category": "Identidade",
+      "tags": [
+        "security-basics"
+      ]
+    },
+    {
+      "id": "mfa",
+      "front": "O que MFA acrescenta?",
+      "back": "Exige fatores distintos; reduz risco de senha isolada, mas não elimina phishing/roubo de sessão.",
+      "category": "Identidade",
+      "tags": [
+        "security-basics"
+      ]
+    },
+    {
+      "id": "hash-encryption",
+      "front": "Hash vs criptografia",
+      "back": "Hash é resumo não reversível; criptografia permite recuperar conteúdo com chave.",
+      "category": "Criptografia"
+    },
+    {
+      "id": "tls",
+      "front": "O que TLS protege?",
+      "back": "Confidencialidade e integridade do canal; não prova que um site é confiável.",
+      "category": "Rede",
+      "tags": [
+        "networking"
+      ]
+    },
+    {
+      "id": "cidr",
+      "front": "O que representa CIDR?",
+      "back": "Prefixo que indica quantos bits pertencem à rede.",
+      "category": "Rede",
+      "tags": [
+        "networking"
+      ]
+    },
+    {
+      "id": "tcp-udp",
+      "front": "TCP vs UDP",
+      "back": "TCP oferece fluxo ordenado e controle; UDP envia datagramas sem essas garantias.",
+      "category": "Rede",
+      "tags": [
+        "networking"
+      ]
+    },
+    {
+      "id": "rwx",
+      "front": "Permissões rwx Linux",
+      "back": "Leitura, escrita, execução; em diretórios x permite busca/travessia.",
+      "category": "Linux",
+      "tags": [
+        "linux-git"
+      ]
+    },
+    {
+      "id": "git-staging",
+      "front": "Área staging do Git",
+      "back": "Conjunto exato de mudanças preparado para commit; revise com git diff --staged.",
+      "category": "Git",
+      "tags": [
+        "linux-git"
+      ]
+    },
+    {
+      "id": "secret-history",
+      "front": "Apagar segredo do Git basta?",
+      "back": "Não. Revogue/rotacione; o segredo pode permanecer no histórico.",
+      "category": "Git"
+    },
+    {
+      "id": "ioc",
+      "front": "O que é IOC?",
+      "back": "Indicador observável que apoia investigação; não prova autoria ou comprometimento sozinho.",
+      "category": "Blue Team",
+      "tags": [
+        "blue-team"
+      ]
+    },
+    {
+      "id": "false-positive",
+      "front": "Falso positivo",
+      "back": "Correspondência que não representa o risco procurado.",
+      "category": "Blue Team",
+      "tags": [
+        "blue-team"
+      ]
+    },
+    {
+      "id": "false-negative",
+      "front": "Falso negativo",
+      "back": "Atividade relevante que não gerou o alerta esperado.",
+      "category": "Blue Team"
+    },
+    {
+      "id": "siem",
+      "front": "Função de SIEM",
+      "back": "Agrega/correlaciona telemetria; qualidade depende de fontes e contexto.",
+      "category": "Blue Team",
+      "tags": [
+        "blue-team"
+      ]
+    },
+    {
+      "id": "attack-map",
+      "front": "Uso de ATT&CK",
+      "back": "Descrever comportamento observado com evidência; mapeamento não prova intrusão.",
+      "category": "Blue Team"
+    },
+    {
+      "id": "chain-custody",
+      "front": "Cadeia de custódia",
+      "back": "Registro de coleta, acesso, transferência e preservação de evidência.",
+      "category": "DFIR",
+      "tags": [
+        "incident-response"
+      ]
+    },
+    {
+      "id": "containment",
+      "front": "Risco da contenção",
+      "back": "Pode reduzir dano, mas afetar operação/evidência; requer autoridade e contexto.",
+      "category": "DFIR"
+    },
+    {
+      "id": "shared-responsibility",
+      "front": "Responsabilidade cloud",
+      "back": "Divisão varia conforme provedor e serviço; consulte documentação específica.",
+      "category": "Cloud",
+      "tags": [
+        "cloud-security"
+      ]
+    },
+    {
+      "id": "iam-policy",
+      "front": "Quatro elementos da política IAM",
+      "back": "Principal, ação, recurso e condição; compare à tarefa necessária.",
+      "category": "Cloud",
+      "tags": [
+        "cloud-security"
+      ]
+    },
+    {
+      "id": "logging",
+      "front": "O que registrar ao analisar logs?",
+      "back": "Fonte, horário/fuso, campos, transformação, contagem e limitações.",
+      "category": "Análise",
+      "tags": [
+        "python-logs"
+      ]
+    },
+    {
+      "id": "hardening",
+      "front": "Hardening seguro",
+      "back": "Inventariar, comparar com baseline contextual, mudar reversivelmente e validar.",
+      "category": "Hardening",
+      "tags": [
+        "hardening"
+      ]
+    },
+    {
+      "id": "cvss-risk",
+      "front": "CVSS é o risco completo?",
+      "back": "Não. Prioridade também depende de exposição, ativo, exploração, impacto e controles.",
+      "category": "Vulnerabilidades"
+    },
+    {
+      "id": "owasp-top10",
+      "front": "Como usar OWASP Top 10?",
+      "back": "Como conscientização; não substitui avaliação específica ou currículo completo.",
+      "category": "AppSec"
+    },
+    {
+      "id": "sql-injection",
+      "front": "Mitigação primária de SQL injection",
+      "back": "Consultas parametrizadas; não concatenar entrada não confiável no SQL.",
+      "category": "AppSec"
+    },
+    {
+      "id": "facts-hypothesis",
+      "front": "Fato vs hipótese",
+      "back": "Fato aponta para observação verificável; hipótese é interpretação a validar.",
+      "category": "DFIR",
+      "tags": [
+        "incident-response"
+      ]
+    },
+    {
+      "id": "vm-roles",
+      "front": "Qual é a diferença entre hospedeiro e convidado?",
+      "back": "O hospedeiro é o sistema que executa o virtualizador. O convidado é o sistema que roda na máquina virtual.",
+      "category": "Laboratório",
+      "tags": [
+        "linux-git"
+      ]
+    },
+    {
+      "id": "snapshot-note",
+      "front": "O que você espera recuperar com um snapshot da VM?",
+      "back": "O estado registrado naquele ponto. Arquivos criados depois podem desaparecer quando você restaura a VM. Guarde uma cópia separada do que precisa manter.",
+      "category": "Laboratório",
+      "tags": [
+        "linux-git"
+      ]
+    },
+    {
+      "id": "linux-folders",
+      "front": "Como você explicaria um caminho relativo?",
+      "back": "Ele parte da pasta atual. A mesma indicação pode levar a arquivos diferentes se você trocar de pasta.",
+      "category": "Linux",
+      "tags": [
+        "linux-git"
+      ]
+    },
+    {
+      "id": "git-evidence",
+      "front": "O que torna uma mensagem de commit útil para a revisão?",
+      "back": "Ela explica o objetivo da mudança. Por exemplo, “Documenta como conferir a versão do Ubuntu” é mais informativo que “Atualização”.",
+      "category": "Git",
+      "tags": [
+        "linux-git"
+      ]
+    },
+    {
+      "id": "evidence-repeat",
+      "front": "Quais detalhes permitem repetir um exercício?",
+      "back": "Registre o objetivo, as condições iniciais, os passos, o resultado esperado e o que observou. Inclua a data e as versões relevantes.",
+      "category": "Método de estudo",
+      "tags": [
+        "python-logs"
+      ]
+    },
+    {
+      "id": "timeline-events",
+      "front": "Dois registros têm horários diferentes. O que verificar antes de ordená-los?",
+      "back": "Confira a data, o fuso e a origem de cada horário. Registre a referência adotada sem descartar os valores originais.",
+      "category": "Análise",
+      "tags": [
+        "incident-response"
+      ]
+    },
+    {
+      "id": "portfolio-review",
+      "front": "Como explicar um projeto em menos de um minuto?",
+      "back": "Descreva o problema, o que você fez e como conferiu o resultado. Termine com uma limitação que gostaria de investigar.",
+      "category": "Carreira",
+      "tags": [
+        "portfolio",
+        "mod-t33",
+        "mod-t40",
+        "mod-t43",
+        "mod-t47"
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "id": "asset",
+      "term": "Ativo",
+      "definition": "Recurso com valor: sistema, dado, conta ou serviço."
+    },
+    {
+      "id": "authentication",
+      "term": "Autenticação",
+      "definition": "Verificação de uma alegação de identidade."
+    },
+    {
+      "id": "mfa",
+      "term": "Autenticação multifator",
+      "definition": "Mais de um fator independente para verificar identidade."
+    },
+    {
+      "id": "authorization",
+      "term": "Autorização",
+      "definition": "Decisão sobre ações permitidas a uma identidade."
+    },
+    {
+      "id": "baseline",
+      "term": "Baseline",
+      "definition": "Referência usada para comparar configuração ou controle."
+    },
+    {
+      "id": "commit",
+      "term": "Commit",
+      "definition": "Registro de uma versão do projeto no histórico do Git.",
+      "example": "Um commit pode registrar apenas a adição de um roteiro ao README."
+    },
+    {
+      "id": "cve",
+      "term": "CVE",
+      "definition": "Identificador público de vulnerabilidade; não define prioridade sozinho."
+    },
+    {
+      "id": "cvss",
+      "term": "CVSS",
+      "definition": "Sistema para pontuar severidade técnica de vulnerabilidades."
+    },
+    {
+      "id": "dns",
+      "term": "DNS",
+      "definition": "Sistema que fornece registros associados a nomes de domínio."
+    },
+    {
+      "id": "edr",
+      "term": "EDR",
+      "definition": "Tecnologia de detecção/resposta em endpoints; recursos variam."
+    },
+    {
+      "id": "evidence",
+      "term": "Evidência de estudo",
+      "definition": "Registro que permite conferir o resultado de uma atividade.",
+      "example": "Uma captura com a versão do sistema e a data ajuda a situar o exercício."
+    },
+    {
+      "id": "false-negative",
+      "term": "Falso negativo",
+      "definition": "Evento relevante sem alerta esperado."
+    },
+    {
+      "id": "false-positive",
+      "term": "Falso positivo",
+      "definition": "Correspondência que não representa o risco procurado."
+    },
+    {
+      "id": "hash",
+      "term": "Hash",
+      "definition": "Resumo calculado; útil para comparar integridade, não reversível."
+    },
+    {
+      "id": "iam",
+      "term": "IAM",
+      "definition": "Gestão de identidades e permissões."
+    },
+    {
+      "id": "incident",
+      "term": "Incidente de segurança",
+      "definition": "Evento que satisfaz critérios de incidente definidos pela organização."
+    },
+    {
+      "id": "ioc",
+      "term": "Indicador de comprometimento",
+      "definition": "Artefato observável que apoia investigação sujeito a contexto/validade."
+    },
+    {
+      "id": "timeline",
+      "term": "Linha do tempo",
+      "definition": "Sequência de eventos organizados em uma referência de tempo comum.",
+      "example": "Ao comparar registros de dois sistemas, indique o fuso usado e preserve os horários originais."
+    },
+    {
+      "id": "least-privilege",
+      "term": "Menor privilégio",
+      "definition": "Permissões mínimas necessárias a uma tarefa."
+    },
+    {
+      "id": "mitre-attack",
+      "term": "MITRE ATT&CK",
+      "definition": "Base de conhecimento de táticas e técnicas adversárias observadas."
+    },
+    {
+      "id": "threat-model",
+      "term": "Modelo de ameaças",
+      "definition": "Análise de ativos, fronteiras, ameaças, controles e pressupostos."
+    },
+    {
+      "id": "vm",
+      "term": "Máquina virtual (VM)",
+      "definition": "Computador simulado por software que executa seu próprio sistema operacional.",
+      "example": "Neste curso, o Ubuntu pode ser o sistema convidado de uma VM no Windows."
+    },
+    {
+      "id": "pcap",
+      "term": "PCAP",
+      "definition": "Arquivo de pacotes capturados; pode conter dados sensíveis."
+    },
+    {
+      "id": "phishing",
+      "term": "Phishing",
+      "definition": "Engenharia social que tenta induzir ações por mensagens/páginas enganosas."
+    },
+    {
+      "id": "readme",
+      "term": "README",
+      "definition": "Arquivo de apresentação de um projeto e de orientação para quem vai usá-lo.",
+      "example": "Inclua a finalidade, as condições para reproduzir o exemplo, os resultados e as limitações."
+    },
+    {
+      "id": "repo",
+      "term": "Repositório",
+      "definition": "Conjunto de arquivos e do histórico de mudanças de um projeto.",
+      "example": "O repositório de estudos reúne anotações, exemplos e instruções de uso."
+    },
+    {
+      "id": "risk",
+      "term": "Risco",
+      "definition": "Efeito potencial da incerteza sobre objetivos no contexto organizacional."
+    },
+    {
+      "id": "siem",
+      "term": "SIEM",
+      "definition": "Plataforma que agrega eventos e apoia detecção/investigação."
+    },
+    {
+      "id": "snapshot",
+      "term": "Snapshot",
+      "definition": "Registro do estado de uma máquina virtual em determinado momento.",
+      "example": "O snapshot “Ubuntu limpo” permite retornar à configuração inicial da aula."
+    },
+    {
+      "id": "soc",
+      "term": "SOC",
+      "definition": "Função de operações de segurança; estrutura varia entre organizações."
+    },
+    {
+      "id": "attack-surface",
+      "term": "Superfície de ataque",
+      "definition": "Pontos e caminhos pelos quais sistema pode ser alcançado/influenciado."
+    },
+    {
+      "id": "cia",
+      "term": "Tríade CIA",
+      "definition": "Confidencialidade, integridade e disponibilidade."
+    },
+    {
+      "id": "vulnerability",
+      "term": "Vulnerabilidade",
+      "definition": "Fraqueza explorável sob determinadas condições."
+    },
+    {
+      "id": "zero-trust",
+      "term": "Zero Trust",
+      "definition": "Verifica explicitamente e limita acesso sem confiança automática pela localização."
+    }
+  ],
+  "resources": [
+    {
+      "id": "ms-soc",
+      "title": "Security Operations Analyst — Microsoft Learn",
+      "topic": "SOC / Blue Team",
+      "description": "Trilhas autodidatas; confirme idioma e requisitos em cada módulo.",
+      "url": "https://learn.microsoft.com/en-us/training/career-paths/security-operations-analyst",
+      "kind": "Trilha",
+      "access": "Conteúdo digital; laboratórios podem exigir ambiente.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "ms-sentinel",
+      "title": "Investigações no Microsoft Sentinel",
+      "topic": "SIEM / SOC",
+      "description": "Learning path intermediário; requer base em KQL e Azure.",
+      "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-create-detections-perform-investigations-azure-sentinel/",
+      "kind": "Learning path",
+      "access": "Acesso ao material não garante ambiente cloud gratuito.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "mitre",
+      "title": "ATT&CK Training",
+      "topic": "Threat Intelligence",
+      "description": "Treinamento do projeto MITRE ATT&CK.",
+      "url": "https://attack.mitre.org/resources/learn-more-about-attack/training/",
+      "kind": "Material oficial",
+      "access": "Condições variam por recurso.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "nist-ir",
+      "title": "NIST SP 800-61 Rev. 3",
+      "topic": "DFIR",
+      "description": "Referência final atual de resposta a incidentes; substitui Rev. 2.",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "kind": "Publicação",
+      "access": "Acesso aberto.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "wazuh",
+      "title": "Wazuh: introdução e arquitetura",
+      "topic": "SIEM / Telemetria",
+      "description": "Documentação oficial; implantação completa pode exigir recursos consideráveis.",
+      "url": "https://documentation.wazuh.com/current/getting-started/",
+      "kind": "Documentação",
+      "access": "Aberta; instância cloud pode ter custo.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "wazuh-hw",
+      "title": "Wazuh quickstart e requisitos",
+      "topic": "SIEM / Laboratório",
+      "description": "Confira requisitos vigentes antes de instalar; alternativa sintética se o PC não comportar.",
+      "url": "https://documentation.wazuh.com/current/quickstart.html",
+      "kind": "Guia",
+      "access": "Aberta; cloud pode ter custo.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "owasp-top10",
+      "title": "OWASP Top 10",
+      "topic": "AppSec",
+      "description": "Documento de conscientização, não currículo completo de AppSec.",
+      "url": "https://owasp.org/projects/top-ten/",
+      "kind": "Projeto open source",
+      "access": "Aberto.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "juice-shop",
+      "title": "OWASP Juice Shop",
+      "topic": "AppSec / Laboratório",
+      "description": "Aplicação intencionalmente vulnerável para treinamento; pratique localmente/autorizado.",
+      "url": "https://owasp.org/www-project-juice-shop/",
+      "kind": "Laboratório",
+      "access": "Open source; requer configuração.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "aws-security",
+      "title": "AWS Security training",
+      "topic": "Cloud Security",
+      "description": "Catálogo oficial; verifique idioma, acesso e necessidade de conta paga.",
+      "url": "https://aws.amazon.com/training/learn-about/security/",
+      "kind": "Catálogo",
+      "access": "Condições variam por módulo.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "aws-faq",
+      "title": "AWS Training FAQ",
+      "topic": "Cloud / Planejamento",
+      "description": "Página oficial descreve formatos autodidatas gratuitos e opções por assinatura.",
+      "url": "https://aws.amazon.com/training/faqs/",
+      "kind": "FAQ oficial",
+      "access": "Aberto.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "python-logging",
+      "title": "Python logging",
+      "topic": "Python / Observabilidade",
+      "description": "Documentação oficial da biblioteca padrão.",
+      "url": "https://docs.python.org/3/library/logging.html",
+      "kind": "Documentação",
+      "access": "Aberta.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "nist-csf",
+      "title": "NIST Cybersecurity Framework",
+      "topic": "GRC / Risco",
+      "description": "Framework para gestão de risco cibernético.",
+      "url": "https://www.nist.gov/cyberframework",
+      "kind": "Framework",
+      "access": "Aberto.",
+      "language": "Inglês",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "mitre-video-intro",
+      "title": "MITRE ATT&CK Framework — vídeo introdutório oficial",
+      "topic": "Blue Team / ATT&CK",
+      "description": "Vídeo publicado pela MITRE Corporation; introdução complementar à documentação atual.",
+      "url": "https://www.youtube.com/watch?v=Yxv1suJYMI8",
+      "kind": "Vídeo",
+      "language": "Inglês",
+      "access": "YouTube; disponibilidade sujeita à região.",
+      "verifiedAt": "2026-11-05"
+    },
+    {
+      "id": "mitre-video-course",
+      "title": "ATT&CK Fundamentals Training — vídeos e exercícios",
+      "topic": "Blue Team / Threat Intelligence",
+      "description": "Treinamento oficial com vídeos e exercícios práticos do projeto.",
+      "url": "https://attack.mitre.org/resources/learn-more-about-attack/training/attack-fundamentals/",
+      "kind": "Vídeo + exercícios",
+      "language": "Inglês",
+      "access": "Página pública; confirme disponibilidade atual.",
+      "verifiedAt": "2026-11-05"
+    }
+  ]
+}

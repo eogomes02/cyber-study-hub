@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-11-01T10:03:00Z",
+  "agent": {
+    "name": "lab-01"
+  },
+  "rule": {
+    "level": 5,
+    "description": "Falhas repetidas de autenticação"
+  },
+  "data": {
+    "srcip": "192.0.2.24",
+    "user": "analyst",
+    "event_count": 3,
+    "window_seconds": 90
+  }
+}
+

@@ -1,0 +1,8 @@
+Pedido,DNS,TCP,TLS,HTTP
+R1,Resolvido,Pronto,Aceito,200
+R2,Erro,—,—,—
+R3,Resolvido,Pronto,Recusado,—
+R4,Resolvido,Pronto,Aceito,403
+R5,Resolvido,Pronto,Aceito,503
+R6,Resolvido,Sem resposta,—,—
+

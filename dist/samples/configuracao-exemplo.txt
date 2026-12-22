@@ -1,0 +1,6 @@
+SSH RootLogin=yes
+SSH PasswordAuthentication=yes
+Firewall=disabled
+AdminAccounts=3 (expected: named admin + controlled break-glass)
+Updates=automatic=false
+

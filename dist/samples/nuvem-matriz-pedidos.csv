@@ -1,0 +1,9 @@
+ID,Papel,Ação,Objeto,Ambiente
+N1,leitor,ler,aulas/mapa,treino
+N2,leitor,alterar,aulas/mapa,treino
+N3,leitor,ler,aulas/rascunho,treino
+N4,leitor,ler,atas/mapa,treino
+N5,visitante,ler,aulas/mapa,treino
+N6,leitor,ler,aulas/guia,treino
+N7,leitor,ler,aulas/guia,arquivo
+

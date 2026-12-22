@@ -1,0 +1,12 @@
+From: "Example Billing" <billing@billing.example>
+Reply-To: helpdesk@support-lookalike.example
+Subject: Invoice correction required today
+Date: Sun, 01 Nov 2026 09:20:00 +0000
+Authentication-Results: mx.example; spf=fail; dkim=none; dmarc=fail
+Received: from mail.training.example (203.0.113.52)
+Content-Type: text/plain
+
+Training message only. It claims urgency and asks the reader to open
+invoice-review.xlsm. Do not open any attachment or visit any URL.
+All domains and addresses in this sample are fictional/reserved.
+

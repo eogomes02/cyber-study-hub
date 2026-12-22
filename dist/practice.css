@@ -1,0 +1,99 @@
+/* Aulas, treinos e laboratórios */
+.lesson-contents{display:block;font-size:13px;color:var(--muted);margin-top:5px}
+.lab-filters{display:grid;grid-template-columns:1fr minmax(195px,auto) auto;gap:14px;align-items:center;margin:0 0 var(--gap)}
+.lab-filters .search{width:auto}
+.lab-filters .course-note,.selection-count{font-variant-numeric:tabular-nums}
+.lab-grid .interactive-lab .learning-eyebrow{color:var(--accent)}
+.lab-grid .learning-card>p:last-of-type{font-size:13px;color:var(--muted)}
+.lesson-intro,.sample-list,.lab-scenario,.worked-example,.training-section,.lab-links,.workbench,.lab-practice{min-width:0}
+:is(.lesson-intro,.sample-list,.lab-scenario,.training-section,.lab-practice)>*+*{margin-top:22px}
+.study-fold,.reader-part .study-fold{font-size:15px}
+.study-fold>.detail-block,.study-fold>p+p,.study-fold .detail-label:not(:first-child){margin-top:14px}
+.study-fold>.study-fold{margin-top:8px}
+.study-list{color:var(--copy);padding-left:1.3em}
+.study-list li::marker{color:var(--accent)}
+.study-list li+li{margin-top:4px}
+.reader-part .study-list{margin-top:6px}
+.lesson-lead{background:var(--active);padding:20px 22px;border-radius:14px}
+.case-prompt{line-height:1.57;font-size:17px;font-weight:520}
+.practice-actions,.lab-link,.training-top,.example-label{display:flex;align-items:center;gap:12px}
+.practice-actions{margin-top:15px;flex-wrap:wrap}
+.practice-actions .study-button{line-height:1.35}
+.lab-link{text-align:left;color:var(--accent);font-size:15px;min-height:44px;font-weight:660;border-radius:10px;padding:8px 12px}
+.lab-link:hover{background:var(--hover)}
+.lab-link>.icon:last-child{width:17px;margin-left:auto}
+.lab-links .lab-link{padding:14px 16px;width:100%;background:var(--sub);margin-top:10px;border:1px solid transparent}
+.lab-links .lab-link:hover{border-color:var(--accent)}
+.lab-links .lab-link strong{display:block;font-size:16px;color:var(--ink);font-weight:620}
+.link-caption,.exercise-count,.example-label,.exercise legend{font-weight:700;font-size:14px;color:var(--accent)}
+.worked-example{padding:20px 22px;background:var(--sub);border:1px solid var(--line);border-radius:16px}
+.example-label{gap:8px}
+.example-label .icon{width:17px;height:17px}
+.worked-example h3,.workbench h3{margin:7px 0 10px;font-size:20px;line-height:1.34}
+.sample-list{scroll-margin-block-start:16px}
+.sample-list:focus{outline:none}
+.worked-example pre{overflow:auto;white-space:pre;tab-size:4}
+.worked-example .detail-label{font-size:15px}
+.example-result,.practice-result,.exercise-hint{padding:13px 16px;font-size:15px;background:var(--active);border-radius:10px;line-height:1.52;margin-top:14px}
+.example-result{border-left:3px solid var(--accent);background:var(--panel)}
+.step-outcome{font-size:14px;color:var(--muted)}
+.training-top{justify-content:space-between;flex-wrap:wrap;gap:8px}
+.training-top+p{margin-top:6px}
+.exercise{min-width:0;margin-inline:0;padding:10px 20px 18px;border:1px solid var(--line);border-radius:14px}
+.exercise legend{padding-inline:7px;margin-left:-6px}
+.exercise-question{font-weight:630;line-height:1.45;margin-bottom:12px}
+.exercise .field{background:var(--page)}
+.exercise-short input{max-width:320px}
+.exercise .quiz-option{padding-block:10px}
+.exercise .quiz-option input{margin-top:3px}
+.exercise-check,.lesson-lead .exercise-check{background:var(--primary);border-color:transparent;color:var(--on-primary)}
+.lesson-lead .exercise-check{margin-top:15px}
+.exercise-check:hover:not(:disabled){background:color-mix(in srgb,var(--primary) 92%,var(--ink))}
+.exercise-hint{background:var(--sub);color:var(--copy)}
+.practice-result:empty,.feedback-rows:empty{display:none}
+.practice-result strong{color:var(--accent)}
+.practice-result[data-outcome=review]{background:color-mix(in srgb,var(--amber) 10%,var(--page))}
+.practice-result[data-outcome=review] strong,.feedback-rows li[data-match=false] strong{color:var(--amber)}
+.practice-result p{margin-top:6px;font-size:15px}
+.practice-result .course-note{font-size:13px}
+.exercise .quiz-option:has(:checked){color:var(--ink)}
+.table-rule{font-size:15px;line-height:1.5;color:var(--copy)}
+.table-wrap{display:block;margin-top:15px;overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+.practice-table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.practice-table td,.practice-table th{padding:7px 14px;text-align:left}
+.practice-table thead th{color:var(--muted);background:var(--sub);font-size:13px;font-weight:680}
+.practice-table tr+tr,.practice-table tbody{border-top:1px solid var(--line)}
+.practice-table tbody tr{cursor:pointer}
+.practice-table tbody tr:hover{background:var(--hover)}
+.practice-table tbody tr:has(:checked){background:var(--active);color:var(--accent)}
+.practice-table tbody tr[data-match=false]{box-shadow:inset 4px 0 var(--amber)}
+.practice-table tbody th{padding-block:0;font-weight:620}
+.practice-table label{display:flex;align-items:center;min-height:44px;gap:12px}
+.practice-table input[type=checkbox]{margin:0}
+.selection-count{margin-left:auto}
+.feedback-rows{margin:10px 0 0;list-style:none;padding:0}
+.feedback-rows li{padding:12px 0;font-size:15px}
+.feedback-rows li+li{border-top:1px solid var(--line)}
+.feedback-rows strong{color:var(--accent)}
+.progressive-hints p{margin:8px 0;color:var(--copy);font-size:15px}
+.progressive-hints button{margin-top:8px}
+.progressive-hints:has(.study-button:only-child){margin-top:12px}
+.lab-scenario .study-list+.detail-label{margin-top:16px}
+@media(max-width:710px){
+  .lab-filters{grid-template-columns:1fr auto;gap:9px}
+  .lab-filters .search{grid-column:1/-1}
+  .worked-example,.lesson-lead{padding:15px}
+  .exercise{padding:6px 13px 14px}
+  .practice-actions .study-button{font-size:13px;padding:8px 12px;flex:auto}
+  .table-actions .selection-count{margin-left:0}
+  .practice-table td,.practice-table th{padding-inline:11px}
+  .practice-table{font-size:14px}
+  .practice-table :is(td,th){white-space:normal;min-width:74px;overflow-wrap:normal}
+  .practice-table tbody th{white-space:nowrap}
+  .worked-example h3,.workbench h3{font-size:18px}
+  .case-prompt{font-size:16px}
+  .lesson-lead .lab-link{padding-inline:5px}
+  .sample-list pre{font-size:13px}
+}
+
+

@@ -1,0 +1,6 @@
+timestamp_utc,source,event,observation
+2026-11-01T09:00:03Z,auth.log,login_failed,synthetic account training-user
+2026-11-01T09:00:11Z,auth.log,login_failed,same synthetic account
+2026-11-01T09:04:17Z,auth.log,login_success,synthetic source 192.0.2.15
+2026-11-01T09:07:00Z,endpoint.jsonl,process_start,synthetic process not further identified
+

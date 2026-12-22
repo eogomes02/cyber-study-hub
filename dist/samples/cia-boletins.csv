@@ -1,0 +1,8 @@
+Caso,Controle,Esperado,Observado
+A,Acesso externo à turma,Negado,Permitido
+B,Versão do boletim,v7,v7
+C,Retorno da consulta,Até 30 min,30 min
+D,Versão da frequência,v9,v8
+E,Retorno da edição,Até 30 min,42 min
+F,Acesso da própria turma,Permitido,Permitido
+

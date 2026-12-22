@@ -1,0 +1,7 @@
+{
+  "Principal": "role:student-lab",
+  "Action": "storage:*",
+  "Resource": "*",
+  "Condition": null
+}
+

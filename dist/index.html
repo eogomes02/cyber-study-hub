@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111d">
+  <meta name="description" content="Trilha de cibersegurança com atividades, aulas, laboratórios e projetos de portfólio.">
+  <title>Cyber Study Hub</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" href="./assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./hub.css">
+  <link rel="stylesheet" href="./practice.css">
+  <style>
+    @media (min-width: 621px) and (max-width: 900px) {
+      .academy-grid, .lab-grid, .project-grid { grid-template-columns:1fr }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <div class="app">
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="sidebar" id="navigation" aria-label="Menu principal">
+      <div class="brand-row">
+        <a href="#overview" class="brand" aria-label="Cyber Study Hub, início"><img src="./assets/mark.svg" alt="" width="39" height="39"><span>Cyber Study <b>Hub</b></span></a>
+        <button class="icon-btn close-menu" id="close-menu" aria-label="Fechar menu"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#x"/></svg></button>
+      </div>
+      <nav aria-label="Seções" class="nav-list">
+        <a class="nav-link" href="#overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#layout-dashboard"/></svg>Visão geral</a>
+        <a class="nav-link" href="#roadmap"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#route"/></svg>Minha trilha</a>
+        <a class="nav-link" href="#tasks"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#list-checks"/></svg>Atividades</a>
+        <a class="nav-link" href="#progress"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#chart-no-axes-column"/></svg>Meu progresso</a>
+        <h2>Estudo</h2>
+        <a class="nav-link" href="#academy"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#graduation-cap"/></svg>Academia</a>
+        <a class="nav-link" href="#labs"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#flask-conical"/></svg>Laboratórios</a>
+        <a class="nav-link" href="#projects"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#folder-code"/></svg>Projetos</a>
+        <a class="nav-link" href="#career"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#briefcase-business"/></svg>Carreira</a>
+        <h2>Biblioteca</h2>
+        <a class="nav-link" href="#memory"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#layers"/></svg>Revisão<span id="due-badge" class="count" hidden></span></a>
+        <a class="nav-link" href="#glossary"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#book-open-text"/></svg>Glossário</a>
+        <a class="nav-link" href="#resources"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#library-big"/></svg>Materiais</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link" href="#backup"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#database-backup"/></svg>Dados e backup</a>
+        <div class="storage-note"><span class="status-dot"></span><span id="local-state" role="status">Armazenamento local</span></div>
+      </div>
+    </aside>
+    <main class="main" id="main" tabindex="-1">
+      <div class="content">
+        <header class="topline">
+          <button id="open-menu" class="icon-btn" aria-controls="navigation" aria-expanded="false" aria-label="Abrir menu"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#menu"/></svg></button>
+          <div class="greeting"><h1 id="page-title" tabindex="-1">Visão geral</h1><div id="subtitle"></div></div>
+          <div class="top-actions">
+            <button class="open-search" id="open-search" aria-label="Buscar no curso" aria-keyshortcuts="Control+k" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search"/></svg><span>Buscar no curso...</span><kbd>Ctrl K</kbd></button>
+            <button class="icon-btn" id="theme-toggle" aria-label="Ativar modo claro" title="Ativar modo claro"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#sun"/></svg></button>
+          </div>
+        </header>
+        <div class="active-study" id="active-study" hidden>
+          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#timer"/></svg><button id="active-study-title">Sessão em andamento</button><span class="session-clock" id="session-clock">00:00</span>
+          <button class="study-button" id="session-finish"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#square"/></svg>Encerrar sessão</button>
+        </div>
+        <p id="load-warning" class="notice" role="alert" hidden></p>
+        <section id="overview" class="view" aria-label="Visão geral">
+          <div class="overview-grid">
+            <article class="focus" aria-labelledby="focus-title">
+              <div class="focus-media" aria-hidden="true"></div>
+              <div class="focus-content">
+                <div class="focus-label"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#crosshair"/></svg><span id="focus-label">Próxima atividade</span></div>
+                <h2 id="focus-title">Preparando a trilha…</h2>
+                <p id="focus-copy"></p>
+                <div class="focus-footer">
+                  <button class="button primary" id="focus-button" disabled><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#play"/></svg><span id="focus-action">Abrir atividade</span></button>
+                  <span class="focus-context" id="focus-period"></span>
+                </div>
+              </div>
+            </article>
+            <article class="panel progress-snapshot">
+              <div class="panel-head"><h2>Progresso geral</h2><a href="#progress" aria-label="Ver meu progresso" class="jump"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"/></svg></a></div>
+              <div class="summary-body">
+                <div class="donut" role="progressbar" aria-label="Atividades concluídas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <svg viewBox="0 0 124 124" aria-hidden="true">
+                    <circle class="track" cx="62" cy="62" r="54"/><circle id="donut-fill" pathLength="100" cx="62" cy="62" r="54" stroke-dasharray="0 100"/>
+                  </svg><div><strong id="overall-percent">0%</strong><span>da trilha</span></div>
+                </div>
+                <dl class="overview-stats">
+                  <div><dt><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#circle-check"/></svg>Atividades</dt><dd id="overall-done"></dd></div>
+                  <div><dt><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#clock-3"/></svg>Tempo de estudo</dt><dd id="overall-time"></dd></div>
+                  <div><dt><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#flame"/></svg>Sequência</dt><dd id="overall-streak"></dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <section class="stages" aria-labelledby="stages-label">
+            <div class="section-bar"><h2 id="stages-label">Trilha de estudos</h2><a href="#roadmap">Ver trilha completa <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"/></svg></a></div>
+            <div id="phase-list" class="phase-list"></div>
+          </section>
+          <div class="overview-grid dashboard-bottom">
+            <section class="panel upcoming" aria-labelledby="upcoming-title">
+              <div class="panel-head"><h2 id="upcoming-title">Próximas atividades</h2><a href="#tasks">Ver todas <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"/></svg></a></div>
+              <div id="upcoming-list"></div>
+            </section>
+            <section class="panel quick-review" aria-labelledby="review-heading">
+              <div class="panel-head"><h2 id="review-heading">Revisão rápida</h2><a href="#memory" aria-label="Abrir área de revisão" class="jump"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-up-right"/></svg></a></div>
+              <div class="mini-card" id="mini-question"></div>
+              <div id="mini-controls" class="flashcard-actions"></div>
+            </section>
+          </div>
+        </section>
+        <section class="view" id="roadmap" aria-label="Mapa da trilha" hidden>
+          <div class="section-bar"><h2>Plano de 24 semanas</h2><a href="#tasks"><span><span id="fact-tasks">50</span> atividades</span><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow-right"/></svg></a></div>
+          <div id="timeline"></div>
+          <button class="panel routine" id="routine-note"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#languages"/></svg><span><strong>Inglês</strong><span>Pratique ao longo da trilha. Cada sessão fica registrada no histórico.</span></span><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#chevron-right"/></svg></button>
+        </section>
+        <section class="view task-section" id="tasks" aria-label="Atividades da trilha" hidden>
+          <div class="task-toolbar">
+            <label class="search"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search"/></svg><input class="field" id="search" type="search" placeholder="Buscar atividade, módulo ou entrega" aria-label="Buscar atividades"></label>
+            <select class="field" id="period-filter" aria-label="Filtrar pelo período"><option value="">Todos os períodos</option></select>
+            <select class="field" id="status-filter" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option value="new">Não iniciadas</option><option value="doing">Em andamento</option><option value="done">Concluídas</option><option value="routine">Recorrentes</option></select>
+            <button class="button subtle" id="clear-filters"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#rotate-ccw"/></svg>Limpar filtros</button>
+          </div>
+          <div class="filters" id="phase-filters" role="group" aria-label="Filtrar por etapa"></div>
+          <div class="task-summary"><span id="result-count" aria-live="polite"></span><span id="routine-count"></span></div>
+          <div class="task-list panel" id="task-list"></div>
+        </section>
+        <section class="view" id="academy" aria-label="Aulas guiadas" hidden><select id="stage-select" class="field" aria-label="Nível das aulas" style="margin-bottom:16px"><option value="">Todos os níveis</option><option>Básico</option><option>Intermediário</option><option>Avançado</option></select><div class="academy-grid" id="academy-list"></div></section>
+        <section class="view" id="labs" aria-label="Laboratórios" hidden>
+          <div class="notice"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#shield-check"/></svg><span>Os exercícios usam dados fictícios. Pratique apenas em ambientes próprios ou com autorização.</span></div>
+          <div class="lab-filters">
+            <label class="search"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search"/></svg><input class="field" id="lab-search" type="search" placeholder="Buscar laboratório ou assunto" aria-label="Buscar laboratório ou assunto"></label>
+            <select class="field" id="lab-type" aria-label="Filtrar laboratórios">
+              <option value="">Todos os laboratórios</option><option value="interactive">Interativos</option><option value="guided">Guiados</option><option value="pending">Por concluir</option><option value="done">Concluídos</option>
+            </select>
+            <span id="lab-count" aria-live="polite" class="course-note"></span>
+          </div>
+          <div class="lab-grid" id="lab-list"></div>
+        </section>
+        <section class="view" id="projects" aria-label="Projetos de portfólio" hidden><div class="project-grid" id="project-list"></div></section>
+        <section class="view" id="career" aria-label="Percursos profissionais" hidden><div class="academy-grid" id="career-list"></div></section>
+        <section class="view" id="memory" aria-label="Revisão espaçada" hidden>
+          <div class="review-layout">
+            <article class="panel memory-panel">
+              <div class="panel-head"><h2>Cartões de estudo</h2><span id="flashcard-count"></span></div>
+              <div id="flashcard" class="flashcard" aria-live="polite"></div>
+              <div class="flashcard-actions">
+                <button class="button primary" id="flashcard-reveal"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#eye"/></svg>Mostrar resposta</button>
+                <button class="study-button" data-rating="0" hidden>Errei</button><button class="study-button" data-rating="1" hidden>Difícil</button><button class="study-button" data-rating="2" hidden>Lembrei</button><button class="study-button" data-rating="3" hidden>Fácil</button>
+              </div>
+              <p class="course-note" id="flashcard-next" role="status"></p>
+            </article>
+            <aside class="panel recall"><h2>Como revisar</h2>
+              <p>Tente responder de memória antes de virar o cartão. Dê um exemplo com suas palavras.</p>
+              <p>Compare as respostas e avalie o que lembrou. Os cartões mais difíceis voltam para outra rodada.</p>
+              <a class="text-link" href="#glossary"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#book-open-text"/></svg>Consultar glossário</a>
+            </aside>
+          </div>
+        </section>
+        <section class="view" id="glossary" aria-label="Glossário do curso" hidden>
+          <label class="search"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search"/></svg><input class="field" id="glossary-search" type="search" placeholder="Buscar termo, significado ou exemplo" aria-label="Buscar no glossário"></label>
+          <div class="glossary-list" id="glossary-list"></div>
+        </section>
+        <section class="view" id="resources" aria-label="Materiais de referência" hidden>
+          <div class="resource-grid" id="study-resource-list"></div>
+        </section>
+        <section class="view" id="progress" aria-label="Meu progresso" hidden>
+          <div class="course-grid">
+            <article class="panel course-panel">
+              <div class="panel-head"><h2>Atividades da trilha</h2><strong id="course-percent">0%</strong></div>
+              <div class="progress-track" role="progressbar" id="course-progress" aria-label="Conteúdo estudado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="course-progress-fill"></div></div>
+              <p id="course-progress-label"></p><button id="course-next-label" class="text-link"></button>
+              <div class="course-stats">
+                <div><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#clock-3"/></svg><strong id="course-time"></strong>Tempo de estudo</div>
+                <div><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#flame"/></svg><strong id="course-streak"></strong>Sequência</div>
+                <div><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#list-checks"/></svg><strong id="course-modules"></strong>Checkpoints aprovados</div>
+                <div><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#graduation-cap"/></svg><strong id="course-assessments"></strong>Aulas aprovadas</div>
+                <div><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#flask-conical"/></svg><strong id="course-labs"></strong>Laboratórios concluídos</div>
+                <div><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#folder-code"/></svg><strong id="course-projects"></strong>Projetos com evidência</div>
+              </div>
+              <p class="course-note">Evidências de projeto registradas por você e não verificadas pelo app (<span id="course-evidence"></span>).</p>
+              <div class="checkpoint-panel">
+                <h3>Checkpoint de aprendizagem</h3><span id="checkpoint-progress"></span>
+                <div class="checkpoint-controls"><select class="field" id="checkpoint-module" aria-label="Módulo do checkpoint"></select><button class="button primary" id="checkpoint-open">Fazer checkpoint</button></div>
+              </div>
+            </article>
+            <article class="panel history-panel"><h2>Histórico recente</h2><div id="study-history"></div><a href="#backup" class="text-link"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#database-backup"/></svg>Dados e backup</a></article>
+          </div>
+        </section>
+        <section class="view" id="backup" aria-label="Dados e backup" hidden>
+          <div class="backup-cards">
+            <article class="panel"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#download"/></svg><h2>Exportar progresso</h2><p>Guarde um arquivo JSON com suas notas, sessões, avaliações, revisões e atividades concluídas.</p><button class="button primary" id="backup-export">Exportar backup</button></article>
+            <article class="panel"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#upload"/></svg><h2>Importar progresso</h2><p>Combine um backup do Cyber Study Hub com os registros deste perfil. As notas existentes serão preservadas.</p><button class="button" id="backup-import-button">Selecionar arquivo JSON</button><input id="backup-file" type="file" accept="application/json,.json" hidden></article>
+          </div>
+          <p id="backup-status" role="status"></p>
+          <div class="notice"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#lock-keyhole"/></svg><span>O backup não é criptografado. Guarde o arquivo em um local seguro e evite incluir senhas ou tokens nas notas.</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="search-dialog" aria-label="Buscar no curso">
+    <div class="dialog-head"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search"/></svg><input id="global-search" type="search" aria-label="Buscar em todo o curso" placeholder="Buscar atividades, aulas, termos..." autocomplete="off" autofocus><button class="dialog-close" data-dialog-close="search-dialog" aria-label="Fechar busca"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#x"/></svg></button></div>
+    <div class="dialog-body" id="global-results" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><div><div class="dialog-module" id="dialog-module"></div><div class="dialog-tags" id="dialog-tags"></div><h2 id="dialog-title"></h2><div class="task-state" id="dialog-state" data-state="new">Não iniciado</div></div><button type="button" class="dialog-close" id="dialog-close" aria-label="Fechar detalhes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body"><div class="detail-block" id="task-lesson" hidden></div><div class="detail-block"><div class="detail-label">O que você vai praticar</div><div class="detail-text" id="dialog-instructions"></div></div><div class="detail-block"><div class="detail-label">Critério para concluir</div><div class="detail-text" id="dialog-criteria"></div></div><div class="detail-block"><div class="detail-label">O que guardar</div><div class="detail-text" id="dialog-outcome"></div></div><div class="detail-block"><label class="detail-label" for="dialog-notes">Suas notas e evidências</label><textarea class="notes-field" id="dialog-notes" placeholder="Anote comandos, descobertas, links ou o caminho do arquivo de evidência."></textarea></div></div>
+    <div class="dialog-foot"><span class="dialog-source"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#hard-drive"/></svg> Notas salvas neste PC</span><div class="dialog-actions"><button class="button" id="dialog-start" type="button">Iniciar estudo</button><button class="button primary" id="dialog-complete" type="button">Concluir aula</button></div></div>
+  </dialog>
+
+  <dialog id="checkpoint-dialog" class="checkpoint-dialog" aria-labelledby="checkpoint-title">
+    <div class="dialog-head"><div><div class="dialog-module">Checkpoint de módulo</div><div class="dialog-tags" id="checkpoint-meta"></div><h2 id="checkpoint-title">Revisão do módulo</h2></div><button class="dialog-close" id="checkpoint-close" type="button" aria-label="Fechar checkpoint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body"><p class="course-note" id="checkpoint-guidance">Responda sem consultar as anotações. A aprovação exige 3 acertos de 4; depois, revise as explicações.</p><form id="checkpoint-form"><div id="checkpoint-questions"></div><div class="quiz-result" id="checkpoint-result" role="status" aria-live="polite" hidden></div></form></div>
+    <div class="dialog-foot"><span class="dialog-source">Nova tentativa disponível quando quiser.</span><div class="dialog-actions"><button class="button" id="checkpoint-close-footer" type="button">Fechar</button><button class="button primary" id="checkpoint-submit" type="button">Corrigir checkpoint</button></div></div>
+  </dialog>
+
+  <dialog id="lesson-dialog" class="checkpoint-dialog" aria-labelledby="lesson-title">
+    <div class="dialog-head"><div><div class="dialog-module" id="lesson-module"></div><h2 id="lesson-title">Aula</h2></div><button class="dialog-close" type="button" data-dialog-close="lesson-dialog" aria-label="Fechar aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body" id="lesson-body"></div>
+    <div class="dialog-foot"><span class="course-note" id="lesson-status"></span><div class="dialog-actions"><button class="button" type="button" data-dialog-close="lesson-dialog">Fechar</button><button class="button primary" id="lesson-complete" type="button">Marcar aula como concluída</button></div></div>
+  </dialog>
+
+  <dialog id="lab-dialog" class="checkpoint-dialog" aria-labelledby="lab-title">
+    <div class="dialog-head"><div><div class="dialog-module">Laboratório offline · dados sintéticos</div><h2 id="lab-title">Laboratório</h2></div><button class="dialog-close" type="button" data-dialog-close="lab-dialog" aria-label="Fechar laboratório"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-body" id="lab-body"></div>
+    <div class="dialog-foot"><span class="course-note" id="lab-status"></span><button class="button" type="button" data-dialog-close="lab-dialog">Fechar</button></div>
+  </dialog>
+
+  <script src="./learning-core.js"></script>
+  <script src="./workspace.js"></script>
+  <script src="./practice.js"></script>
+  <script>
+    const periodOrder = ["Semanas 1–2", "Semanas 3–4", "Semanas 5–6", "Semanas 7–8", "Semanas 9–12", "Semanas 13–14", "Semanas 15–16", "Semanas 17–19", "Semanas 20–21", "Semana 22", "Semanas 23–24", "Todos os dias"];
+
+    const phaseLabel = value => String(value || "").replace("Cloud e fechamento","Cloud e carreira").replace(" " + String.fromCharCode(8212) + " ", " · ");
+    let tasks = [];
+    let checkpointBank = {};
+    let courseData = {modules: [], pathways: []};
+    let labData = {labs: []};
+    let projectData = {projects: []};
+    let studyToolsData = {flashcards: [], glossary: [], resources: []};
+    let activeLessonId = "";
+    let activeLabId = "";
+    let activeFlashcardId = "";
+    let flashcardRevealed = false;
+    let activeCheckpointQuestions = [];
+    let phase = "";
+    const progressKey = "cyber-study-progress-v1";
+    let progress = loadProgress();
+    let activeTask = null;
+    let heartbeatTimer = null;
+    let currentCheckpointModule = "";
+    let checkpointGraded = false;
+    const checkpointDialog = document.getElementById("checkpoint-dialog");
+    const dialog = document.getElementById("task-dialog");
+    const taskList = document.getElementById("task-list");
+
+    function loadProgress() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(progressKey) || "{}");
+        return {
+          training: stored.training || {},
+          completed: stored.completed && typeof stored.completed === "object" ? stored.completed : {},
+          started: stored.started && typeof stored.started === "object" ? stored.started : {},
+          notes: stored.notes && typeof stored.notes === "object" ? stored.notes : {},
+          checkpoints: stored.checkpoints && typeof stored.checkpoints === "object" ? stored.checkpoints : {},
+          lessonResults: stored.lessonResults && typeof stored.lessonResults === "object" ? stored.lessonResults : {},
+          labResults: stored.labResults && typeof stored.labResults === "object" ? stored.labResults : {},
+          projectProgress: stored.projectProgress && typeof stored.projectProgress === "object" ? stored.projectProgress : {},
+          flashcards: stored.flashcards && typeof stored.flashcards === "object" ? stored.flashcards : {},
+          pathwayProgress: stored.pathwayProgress && typeof stored.pathwayProgress === "object" ? stored.pathwayProgress : {},
+          sessions: Array.isArray(stored.sessions) ? stored.sessions : [],
+          history: Array.isArray(stored.history) ? stored.history : [],
+          activeSession: stored.activeSession || null
+        };
+      } catch {
+        return {training: {}, completed: {}, started: {}, notes: {}, checkpoints: {}, lessonResults: {}, labResults: {}, projectProgress: {}, flashcards: {}, pathwayProgress: {}, sessions: [], history: [], activeSession: null};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(progressKey, JSON.stringify(progress));
+        byId("local-state").textContent="Armazenamento local";
+      } catch {
+        byId("local-state").textContent="Falha ao salvar";
+        byId("load-warning").textContent="Não foi possível salvar as alterações. Exporte um backup antes de fechar.";
+        byId("load-warning").hidden=false;
+      }
+    }
+
+    function courseTasks() { return tasks.filter(task => !task.daily); }
+
+    function structuredLessonForTask(taskId) {
+      for (const module of courseData.modules) {
+        const lesson = (module.lessons || []).find(item => item.taskId === taskId);
+        if (lesson) return {module, lesson};
+      }
+      return null;
+    }
+
+    function getTaskState(task) {
+      if (task.daily) return progress.activeSession?.taskId === task.id ? "doing" : "routine";
+      if (progress.completed[task.id]) return "done";
+      if (progress.activeSession?.taskId === task.id) return "doing";
+      if (progress.started[task.id]) return "doing";
+      return "new";
+    }
+
+    function formatDuration(seconds) {
+      const total = Math.max(0, Math.floor(seconds || 0));
+      const hours = Math.floor(total / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      if (hours) return `${hours}h ${minutes}min`;
+      if (minutes) return `${minutes} min`;
+      return `${total}s`;
+    }
+
+    function formatDate(value) {
+      return new Intl.DateTimeFormat("pt-BR", {dateStyle: "short", timeStyle: "short"}).format(new Date(value));
+    }
+
+    function timeTodayKey(value) {
+      const date = new Date(value);
+      return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+    }
+
+    function currentStreak() {
+      const days = new Set(progress.sessions.map(session => timeTodayKey(session.startedAt)));
+      if (progress.activeSession) days.add(timeTodayKey(progress.activeSession.startedAt));
+      const cursor = new Date();
+      cursor.setHours(0, 0, 0, 0);
+      if (!days.has(timeTodayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+      let count = 0;
+      while (days.has(timeTodayKey(cursor))) { count++; cursor.setDate(cursor.getDate() - 1); }
+      return count;
+    }
+
+    function finishSession(updateUi = true, endedAt = Date.now()) {
+      const session = progress.activeSession;
+      if (!session) return;
+      const startedAt = Number(session.startedAt) || endedAt;
+      const seconds = Math.max(0, Math.floor((endedAt - startedAt) / 1000));
+      const entry = {taskId: session.taskId, title: session.title, startedAt, endedAt, seconds};
+      progress.sessions.unshift(entry);
+      progress.sessions = progress.sessions.slice(0, 500);
+      progress.history.unshift({type: "study", ...entry, at: endedAt});
+      progress.history = progress.history.slice(0, 500);
+      progress.activeSession = null;
+      saveProgress();
+      if (updateUi) { render(); renderProgress(); }
+    }
+
+    function startSession(task) {
+      if (progress.activeSession) finishSession(false);
+      if (!progress.started[task.id]) progress.started[task.id] = Date.now();
+      progress.activeSession = {taskId: task.id, title: task.title, startedAt: Date.now(), heartbeatAt: Date.now()};
+      saveProgress();
+      render();
+      renderProgress();
+      updateDialogState(task);
+      if (!heartbeatTimer) heartbeatTimer = window.setInterval(() => {
+        if (!progress.activeSession) return;
+        renderActiveStudy();
+        if (Date.now() - Number(progress.activeSession.heartbeatAt) >= 15000) {
+          progress.activeSession.heartbeatAt = Date.now();
+          saveProgress();
+          const duration=progress.sessions.reduce((sum,s)=>sum+s.seconds,0)+(Date.now()-progress.activeSession.startedAt)/1000;
+          byId("overall-time").textContent=byId("course-time").textContent=formatDuration(duration);
+        }
+      }, 1000);
+    }
+
+    function completeTask(task) {
+      if (!progress.completed[task.id]) {
+        const linked = structuredLessonForTask(task.id);
+        if (linked && !progress.lessonResults[linked.lesson.id]?.completed) {
+          dialog.close();
+
+          openLesson(linked.module, linked.lesson);
+          return;
+        }
+      }
+      if (progress.activeSession?.taskId === task.id) finishSession(false);
+      if (progress.completed[task.id]) {
+        delete progress.completed[task.id];
+        progress.history.unshift({type: "reopen", taskId: task.id, title: task.title, at: Date.now()});
+      } else {
+        progress.completed[task.id] = Date.now();
+        progress.history.unshift({type: "complete", taskId: task.id, title: task.title, at: Date.now()});
+      }
+      progress.history = progress.history.slice(0, 500);
+      saveProgress();
+      render();
+      renderProgress();
+      updateDialogState(task);
+    }
+
+    function updateDialogState(task) {
+      const state = document.getElementById("dialog-state");
+      const status = getTaskState(task);
+      state.dataset.state = status;
+      state.textContent = status === "done" ? "Concluída" : status === "doing" ? "Em andamento" : status === "routine" ? "Prática recorrente" : "Não iniciada";
+      const startButton = document.getElementById("dialog-start");
+      startButton.textContent = progress.activeSession?.taskId === task.id ? "Encerrar sessão" : progress.activeSession ? "Trocar de atividade" : "Iniciar estudo";
+      startButton.onclick = () => {
+        if (progress.activeSession?.taskId === task.id) finishSession();
+        else startSession(task);
+        updateDialogState(task);
+      };
+      const completeButton = document.getElementById("dialog-complete");
+      completeButton.hidden = task.daily;
+      const linked = structuredLessonForTask(task.id);
+      completeButton.textContent = progress.completed[task.id] ? "Reabrir atividade" :
+        linked && !progress.lessonResults[linked.lesson.id]?.completed ? "Ir para a aula" : "Concluir atividade";
+      completeButton.onclick = () => completeTask(task);
+    }
+
+    function renderActiveStudy() {
+      const card = document.getElementById("active-study");
+      const active = progress.activeSession;
+      card.hidden = !active;
+      if (!active) return;
+      document.getElementById("active-study-title").textContent = active.title;
+      const seconds = Math.max(0, Math.floor((Date.now() - Number(active.startedAt)) / 1000));
+      document.getElementById("session-clock").textContent = `${String(Math.floor(seconds / 3600)).padStart(2, "0")}:${String(Math.floor((seconds % 3600) / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("study-history");
+      const entries = [...progress.history].sort((a, b) => Number(b.at) - Number(a.at)).slice(0, 5);
+      if (!entries.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Suas sessões e aulas concluídas aparecerão aqui.";
+        list.replaceChildren(empty);
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      entries.forEach(entry => {
+        const row = document.createElement("div");
+        row.className = "history-entry";
+        const main = document.createElement("div");
+        main.className = "history-entry-main";
+        const title = document.createElement("strong");
+        title.textContent = entry.title || entry.module || "Atividade";
+        const label = document.createElement("span");
+        label.textContent = entry.type === "study" ? `Sessão de estudo · ${formatDuration(entry.seconds)}` : entry.type === "complete" ? "Aula concluída" : entry.type === "reopen" ? "Aula reaberta" : `Checkpoint · ${entry.score}/4 · ${entry.passed ? "aprovado" : "revisar"}`;
+        main.append(title, label);
+        const time = document.createElement("span");
+        time.className = "history-entry-time";
+        time.textContent = formatDate(entry.at);
+        row.append(main, time);
+        fragment.append(row);
+      });
+      list.replaceChildren(fragment);
+    }
+
+    function el(tag, text = "", className = "") {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function labeledBlock(title, content) {
+      const block = el("section", "", "detail-block");
+      const text=el("div","","detail-text");
+      formatInlineCode(text,content);
+      block.append(el("div",title,"detail-label"),text);
+      return block;
+    }
+
+    function renderQuestionReview(container, items) {
+      const wrong = CyberLearningCore.selectReviewItems(items, items.filter(item => !item.isCorrect).map(item => item.questionId));
+      if (!wrong.length) return;
+      const review = el("section", "", "detail-block mistakes");
+      review.append(el("h3", `Revisão dos ${wrong.length} erro(s)`, "quiz-prompt"));
+      wrong.forEach((item, index) => {
+        const card = el("div", "", "lesson-step");
+        card.append(el("strong", `${index + 1}. ${item.question} · ${item.difficulty || "Revisão"}`), el("span", `Sua resposta: ${item.selectedText}`), el("span", `Resposta correta: ${item.correctText}`), el("span", item.explanation));
+        review.append(card);
+      });
+      container.append(review);
+    }
+
+    byId("stage-select").onchange=renderAcademy;
+    function renderAcademy() {
+      const list = document.getElementById("academy-list");
+      if (!courseData.modules.length) { list.replaceChildren(el("div", "Aulas indisponíveis. Recarregue o painel para tentar novamente.", "learning-message")); return; }
+      const fragment = document.createDocumentFragment();
+      courseData.modules.forEach((module,index) => {
+        const card = el("article", "", "learning-card");
+        const head = el("div", "", "learning-card-head");
+        const badge=labelIcon(moduleIcons[index]||"book-open","Módulo "+(index+1),"course-eyebrow");
+        const completed=module.lessons.filter(lesson=>progress.lessonResults[lesson.id]?.completed).length;
+        head.append(badge,el("span",completed+" de "+module.lessons.length+(module.lessons.length===1?" aula":" aulas"),"learning-eyebrow"));
+        card.append(head,el("h2",module.title),el("p",module.competencies.map(c=>c.replace(/\.$/,"")).join(" · ")));
+        if(module.prerequisites.length) card.append(el("p","Antes de começar, revise "+module.prerequisites.map(id=>courseData.modules.find(m=>m.id===id)?.title || id).join(", ")+".","course-note"));
+
+        const lessons = el("div", "", "learning-list");
+        module.lessons.forEach(lesson => {
+          if(byId("stage-select").value && lesson.stage!==byId("stage-select").value)return;
+          const row = el("div", "", "learning-card-foot");
+          const text=el("span",lesson.title,"learning-eyebrow");
+          text.append(el("span",lesson.stage+" · "+lesson.durationMinutes+" min","duration"));
+          if (lesson.exercises?.length) text.append(el("span", lesson.examples.length+" exemplos resolvidos · "+lesson.exercises.length+" exercícios · "+(lesson.labIds.length===1?"1 laboratório":lesson.labIds.length+" laboratórios"),"lesson-contents"));
+          row.append(text);
+          const button = el("button", progress.lessonResults[lesson.id]?.completed ? "Revisar aula ✓" : "Abrir aula", "study-button");
+          button.type = "button";
+          button.addEventListener("click", () => openLesson(module, lesson));
+          row.append(button);
+          lessons.append(row);
+        });
+        if(!lessons.childElementCount)return; card.append(lessons);
+        fragment.append(card);
+      });
+      list.replaceChildren(fragment);
+      courseData.pathways.forEach((pathway,index) => {
+        const card = el("article", "", "learning-card");
+        const checked = progress.pathwayProgress[pathway.id] || {};
+        card.dataset.entry=pathway.id;
+        sectionIcon(card,["radar","shield-check","fingerprint","cloud","file-code","search","network","list-checks"][index]||"briefcase-business",index);
+        card.append(el("h2",pathway.title), el("p",pathway.focus.join(" · ")),el("p","Primeiro projeto sugerido — "+pathway.firstPortfolioArtifact),
+          el("p","Módulos recomendados — "+pathway.requires.map(id=>courseData.modules.find(m=>m.id===id)?.title||id).join(", "),"course-note"));
+        const details = el("details", "", "pathway-details");
+        const summary = el("summary", `Plano de estudo · ${Object.values(checked).filter(Boolean).length}/${(pathway.milestones || []).length} etapas`);
+        details.append(summary);
+        (pathway.milestones || []).forEach((milestone, index) => {
+          const label = el("label"); const input = document.createElement("input"); input.type = "checkbox"; input.checked = checked[String(index)] === true;
+          input.addEventListener("change", () => { const state = progress.pathwayProgress[pathway.id] || {}; state[String(index)] = input.checked; progress.pathwayProgress[pathway.id] = state; summary.textContent = `Plano de estudo · ${Object.values(state).filter(Boolean).length}/${(pathway.milestones || []).length} etapas`; saveProgress(); });
+          label.append(input, el("span", milestone)); details.append(label);
+        });
+        details.append(el("p", "Etapas autodeclaradas; a marcação não verifica competência nem garante contratação.", "course-note"));
+        const prompts = el("ul"); (pathway.interviewPrompts || []).slice(0, 3).forEach(prompt => prompts.append(el("li", prompt))); details.append(el("strong", "Perguntas para entrevista"), prompts);
+        (pathway.resources || []).forEach(resource => { const link = el("a", `${resource.title} · ${resource.language}`); link.href = resource.url; link.target = "_blank"; link.rel = "noreferrer"; details.append(link); });
+        card.append(details);
+        fragment.append(card);
+      });
+      byId("career-list").replaceChildren(fragment);
+    }
+
+    function renderFlashcard(skip = "") {
+      const due=dueCards(), card=due.find(item=>item.id!==skip) || due[0];
+      activeFlashcardId=card?.id || ""; flashcardRevealed=false;
+      byId("flashcard-count").textContent=due.length+" pendentes de "+studyToolsData.flashcards.length;
+      const target=byId("flashcard");
+      target.replaceChildren(labelIcon("layers",card?.category || "Em dia","card-tag"),el("strong",card?.front||"Revisões concluídas!"));
+      byId("flashcard-reveal").hidden=!card;
+      document.querySelectorAll("[data-rating]").forEach(button=>button.hidden=true);
+      const time=Math.min(...studyToolsData.flashcards.map(item=>Number(progress.flashcards[item.id]?.dueAt)||Infinity));
+      byId("flashcard-next").textContent=card?"Responda de memória e confira a resposta.":
+        Number.isFinite(time)?"Próxima revisão em "+formatDate(time)+".":"Nenhum cartão disponível.";
+      updateMiniCard(card,due.length);
+    }
+
+    function revealFlashcard() {
+      if (!activeFlashcardId || flashcardRevealed) return;
+      const card = studyToolsData.flashcards.find(item => item.id === activeFlashcardId); if (!card) return;
+      const target = document.getElementById("flashcard"); target.append(el("p", card.back)); flashcardRevealed = true;
+      document.querySelectorAll("[data-rating]").forEach(button => { button.hidden = false; });
+      document.getElementById("flashcard-reveal").hidden = true;
+      updateMiniCard(card,dueCards().length);
+      if(!byId("memory").hidden) document.querySelector("[data-rating]").focus({preventScroll:true});
+    }
+
+    function rateFlashcard(rating) {
+      if (!activeFlashcardId || !flashcardRevealed) return;
+      progress.flashcards[activeFlashcardId] = CyberLearningCore.scheduleFlashcard(progress.flashcards[activeFlashcardId], rating);
+      saveProgress(); renderFlashcard(activeFlashcardId);
+      if(!byId("memory").hidden && activeFlashcardId) byId("flashcard-reveal").focus({preventScroll:true});
+    }
+
+    function renderGlossary(query="") {
+      const list=byId("glossary-list");
+      const items=studyToolsData.glossary.filter(item=>normalize([item.term,item.definition,item.example].join(" ")).includes(normalize(query)));
+      list.replaceChildren(...items.map(item=>{
+        const row=el("article","","glossary-item");
+        row.append(el("h2",item.term),el("p",item.definition));
+        if(item.example) row.append(el("p",item.example,"course-note"));
+        return row;
+      }));
+      if(!items.length) list.append(el("div","Nenhum termo encontrado.","empty"));
+    }
+
+    function renderStudyResources() {
+      const list = document.getElementById("study-resource-list");
+      list.replaceChildren(...(studyToolsData.resources || []).map(resource => { const link = el("a", "", "resource-card"); link.dataset.entry=resource.id; link.href = resource.url; link.target = "_blank"; link.rel = "noreferrer"; link.append(icon("external-link"),el("strong", resource.title), el("span", resource.topic), el("span", resource.description), el("span", `${resource.kind} · ${resource.language} · revisto ${resource.verifiedAt}`), el("span", resource.access)); return link; }));
+    }
+
+    function openLesson(module, lesson) {
+      activeLessonId = lesson.id;
+      const body = document.getElementById("lesson-body");
+      body.replaceChildren();
+      document.getElementById("lesson-module").textContent = module.title;
+      document.getElementById("lesson-title").textContent = lesson.title;
+      const completed = Boolean(progress.lessonResults[lesson.id]?.completed);
+      document.getElementById("lesson-status").textContent = completed ? `Concluída · ${progress.lessonResults[lesson.id].bestScore || 0}% no questionário` : `${lesson.durationMinutes} min · conclusão exige aprovação no questionário`;
+      const linkedTask = tasks.find(task => task.id === lesson.taskId);
+      const taskComplete = Boolean(linkedTask && progress.completed[linkedTask.id]);
+      document.getElementById("lesson-complete").disabled = !completed || taskComplete;
+      document.getElementById("lesson-complete").textContent = !completed ? `Acertos necessários (${Math.ceil(lesson.quiz.length * 0.75)}/${lesson.quiz.length})` : taskComplete ? "Aula aprovada · tarefa concluída ✓" : "Registrar conclusão da tarefa";
+      if(linkedTask?.daily && completed) byId("lesson-complete").textContent="Fechar aula · rotina recorrente"; body.append(Practice.lessonOverview(lesson));
+      const unmet = (module.prerequisites || []).filter(id => !courseData.modules.find(item => item.id === id)?.lessons.every(item => progress.lessonResults[item.id]?.completed));
+      if (unmet.length) body.append(labeledBlock("Pré-requisitos ainda pendentes", unmet.map(id => courseData.modules.find(item => item.id === id)?.title || id).join("\n• ") + "\nVocê pode estudar esta aula agora. Os módulos acima ajudam a acompanhar os exemplos."));
+      body.append(Practice.trainingSection(lesson));
+      lesson.steps.forEach((step, index) => {
+        const node = el("section", "", "lesson-step");
+        Practice.describeStep(node, step, index);
+        body.append(node);
+      });
+      body.append(labeledBlock("Exercício guiado", `${lesson.guidedExercise.task}\nDica: ${lesson.guidedExercise.hint}\nChecklist:\n• ${lesson.guidedExercise.checklist.join("\n• ")}`),
+        labeledBlock("Prática independente", lesson.independentExercise), labeledBlock("Desafio", lesson.challenge));
+      body.append(Practice.reviewPractice(lesson), Practice.labLinks(lesson));
+      body.append(el("h3", `Questionário · aprove com ${Math.ceil(lesson.quiz.length * 0.75)} de ${lesson.quiz.length}`, "quiz-prompt"));
+      const preparedQuiz = lesson.quiz.map(question => CyberLearningCore.prepareQuestion(question));
+      preparedQuiz.forEach((question, qIndex) => {
+        const item = el("fieldset", "", "quiz-question learning-quiz");
+        item.append(el("legend", `${qIndex + 1}. ${question.question} · ${question.difficulty}`, "quiz-prompt"));
+        question.options.forEach(option => {
+          const label = el("label", "", "quiz-option");
+          const input = document.createElement("input");
+          input.type = "radio"; input.name = `lesson-${lesson.id}-${question.id}`; input.value = option.id;
+          label.append(input, el("span", option.text)); item.append(label);
+        });
+        body.append(item);
+      });
+      const previousAnswers = progress.lessonResults[lesson.id]?.answers || [];
+      Object.entries(previousAnswers).forEach(([questionId, optionId]) => { const input = document.querySelector(`input[name="lesson-${lesson.id}-${questionId}"][value="${optionId}"]`); if (input) input.checked = true; });
+      const result = el("div", "", "quiz-result"); result.id = "lesson-quiz-result"; result.hidden = true; result.setAttribute("role", "status"); body.append(result);
+      const submit = el("button", "Corrigir questionário", "button primary"); submit.type = "button";
+      submit.addEventListener("click", () => gradeLesson(lesson, preparedQuiz)); body.append(submit);
+      if (Object.keys(previousAnswers).length === lesson.quiz.length) {
+        const prior = CyberLearningCore.gradeQuestions(preparedQuiz, previousAnswers);
+        const previousResult = el("div", `Última tentativa: ${prior.score}/${prior.total}. As alternativas foram embaralhadas novamente; as respostas salvas permanecem associadas à questão.`, "quiz-result"); previousResult.classList.add("previous-result"); previousResult.dataset.passed=String(prior.score>=Math.ceil(prior.total*0.75)); body.append(previousResult);
+        renderQuestionReview(body, prior.items);
+      }
+      const oldAttempts = progress.lessonResults[lesson.id];
+      if (oldAttempts?.legacyAnswersDiscarded) body.append(el("p", "Seu progresso antigo foi preservado, mas as respostas daquela versão não tinham identidade estável; por segurança, elas não são usadas para corrigir nem reconstruir a revisão.", "course-note"));
+      const review = Practice.extras("Revisão e referências", lesson);
+      body.firstElementChild.append(review);
+      prepareReader("lesson",[node=>node.classList.contains("training-section"),node=>node.matches("h3.quiz-prompt")],["Aula","Prática","Questionário"],()=>openLesson(module,lesson));
+      byId("lesson-dialog").showModal();
+    }
+
+    function gradeLesson(lesson, questions) {
+      const answers = Object.fromEntries(questions.map(question => [question.id, document.querySelector(`input[name="lesson-${lesson.id}-${question.id}"]:checked`)?.value || ""]));
+      const result = document.getElementById("lesson-quiz-result"); result.hidden = false;
+      if (Object.values(answers).some(answer => !answer)) { result.textContent = "Responda a todas as questões antes de corrigir."; result.dataset.passed = "false"; result.scrollIntoView({block:"center"}); return; }
+      const graded = CyberLearningCore.gradeQuestions(questions, answers);
+      const score = graded.score;
+      const percent = Math.round(score / graded.total * 100); const passed = score >= Math.ceil(graded.total * 0.75);
+      const previous = progress.lessonResults[lesson.id] || {};
+      progress.lessonResults[lesson.id] = {completed: Boolean(previous.completed || passed), bestScore: Math.max(previous.bestScore || 0, percent), attempts: (previous.attempts || 0) + 1, lastAttemptAt: Date.now(), answers, answerSchemaVersion: 2, wrongQuestionIds: graded.wrong.map(item => item.questionId)};
+      result.dataset.passed = String(passed); result.textContent = `${score}/${graded.total} (${percent}%). ${passed ? "Aula aprovada. Você pode marcá-la como concluída." : "Revise os erros e tente novamente; é preciso acertar ao menos 3 de 4."}`;
+      questions.forEach((question, index) => {
+        const fieldset = document.querySelectorAll("#lesson-body .learning-quiz")[index];
+        fieldset.querySelectorAll("input").forEach(input => { input.disabled = true; const label = input.closest("label"); if (input.value === question.correctId) label.dataset.correct = "true"; else if (input.checked) label.dataset.correct = "false"; });
+        fieldset.append(el("p", question.explanation, "quiz-explanation"));
+      });
+      finishGrading("lesson", graded);
+      const registered = Boolean(progress.completed[lesson.taskId]);
+      byId("lesson-complete").disabled = registered || !progress.lessonResults[lesson.id].completed;
+      byId("lesson-complete").textContent=registered?"Atividade concluída":progress.lessonResults[lesson.id].completed?"Registrar conclusão":"Aprove o questionário para concluir";
+
+      document.getElementById("lesson-status").textContent = `${progress.lessonResults[lesson.id].completed ? "Aprovada" : "Em revisão"} · melhor resultado ${progress.lessonResults[lesson.id].bestScore}%`;
+      if(tasks.find(t=>t.id===lesson.taskId)?.daily && progress.lessonResults[lesson.id].completed) byId("lesson-complete").textContent="Fechar aula · rotina recorrente"; saveProgress(); renderProgress();
+    }
+
+    byId("lab-search").addEventListener("input",renderLabs);
+    byId("lab-type").addEventListener("change",renderLabs);
+    byId("lab-dialog").addEventListener("close",()=>{
+      const card=[...byId("lab-list").children].find(node=>node.dataset.lab===activeLabId);
+      if (card) Practice.refreshLabCard(card,labData.labs.find(lab=>lab.id===activeLabId));
+    });
+    function renderLabs() {
+      const list = document.getElementById("lab-list"); const fragment = document.createDocumentFragment();
+      const visibleLabs=Practice.filteredLabs();
+      byId("lab-count").textContent=visibleLabs.length+" de "+labData.labs.length;
+      if (!visibleLabs.length) fragment.append(el("p","Nenhum laboratório encontrado. Experimente outro termo ou filtro.","empty"));
+      visibleLabs.forEach((lab,index) => {
+        const card = el("article", "", "learning-card"); card.dataset.lab=lab.id;
+        sectionIcon(card,"flask-conical",index);
+        if (lab.workbench) card.classList.add("interactive-lab");
+        card.append(el("span", `${lab.difficulty} · ${lab.durationMinutes} min · ${lab.mode}`, "learning-eyebrow"), el("h2", lab.title), el("p", lab.scenario));
+        const button = el("button", "Iniciar laboratório", "button primary"); button.type = "button"; button.addEventListener("click", () => openLab(lab));
+        card.append(el("p", "", "lab-summary"), button); Practice.refreshLabCard(card,lab); fragment.append(card);
+      });
+      list.replaceChildren(fragment);
+    }
+
+    function openLab(lab) {
+      activeLabId = lab.id; const body = document.getElementById("lab-body"); body.replaceChildren();
+      document.getElementById("lab-title").textContent = lab.title;
+      body.append(Practice.scenario(lab));
+      const practice=el("section","","lab-practice");
+      body.append(practice);
+      if (lab.workbench) practice.append(Practice.workbench(lab));
+      lab.procedure.forEach((step,index)=>{
+        const node=el("section","","lesson-step");
+        Practice.describeStep(node,step,index);
+        body.append(node);
+      });
+      if (lab.deliverables?.length) body.append(labeledBlock("Entregáveis", lab.deliverables.join("\n• ").replace(/^/, "• ")));
+      if (lab.rubric?.length) body.append(labeledBlock("Critérios de avaliação", lab.rubric.join("\n• ").replace(/^/, "• ")));
+      (lab.commonErrors || []).forEach(error => body.append(labeledBlock(`Erro comum: ${error.problem}`, error.fix)));
+      if (lab.challenge) body.append(labeledBlock("Desafio", lab.challenge));
+      body.append(Practice.solution(lab));
+      const saved = progress.labResults[lab.id] || {};
+      body.append(el("h3", "Avaliação do conhecimento", "quiz-prompt"));
+      const preparedQuiz = lab.questions.map(question => CyberLearningCore.prepareQuestion(question));
+      preparedQuiz.forEach((question, qIndex) => {
+        const item = el("fieldset", "", "quiz-question learning-quiz"); item.append(el("legend", `${qIndex + 1}. ${question.question} · ${question.difficulty}`, "quiz-prompt"));
+        question.options.forEach(option => { const label = el("label", "", "quiz-option"); const input = document.createElement("input"); input.type = "radio"; input.name = `lab-${lab.id}-${question.id}`; input.value = option.id; label.append(input, el("span", option.text)); item.append(label); }); body.append(item);
+      });
+      body.append(el("h3", "Execução prática e evidências", "quiz-prompt"), el("p", "Marque as etapas que realizou e registre sua conclusão com pelo menos 20 caracteres. A prática é autodeclarada.", "course-note"));
+      lab.practicalSteps.forEach(step => {
+        const label = el("label", "", "quiz-option"); const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = Boolean(saved.checklist?.[step.id]);
+        checkbox.addEventListener("change", () => { const current = progress.labResults[lab.id] || {completed: false, attempts: 0, bestScore: 0, hintsUsed: 0}; current.checklist = {...current.checklist, [step.id]: checkbox.checked}; progress.labResults[lab.id] = current; saveProgress(); });
+        label.append(checkbox, el("span", step.label)); body.append(label);
+      });
+      const evidenceLabel = el("label", lab.evidencePrompt, "detail-label"); evidenceLabel.htmlFor = "lab-evidence-note";
+      const evidence = document.createElement("textarea"); evidence.id = "lab-evidence-note"; evidence.maxLength = 2000; evidence.placeholder = "Escreva um resumo curto da sua execução, sem incluir logs reais ou dados pessoais."; evidence.value = saved.evidenceNote || ""; evidence.className = "notes-field";
+      evidence.addEventListener("input", () => { const current = progress.labResults[lab.id] || {completed: false, attempts: 0, bestScore: 0, hintsUsed: 0}; current.evidenceNote = evidence.value.slice(0, 2000); progress.labResults[lab.id] = current; saveProgress(); }); body.append(evidenceLabel, evidence);
+      const hintCount = Math.min(3, progress.labResults[lab.id]?.hintsUsed || 0);
+      const hints = el("div"); const hintButton = el("button", `Revelar dica ${hintCount + 1}/3`, "study-button"); hintButton.type = "button";
+      const priorHints = progress.labResults[lab.id]?.hintsUsed || 0;
+      for (let index = 0; index < priorHints; index++) hints.append(el("p", lab.progressiveHints[index], "course-note"));
+      if (priorHints >= 3) { hintButton.textContent = "Todas as dicas reveladas"; hintButton.disabled = true; }
+      hintButton.addEventListener("click", () => { const current = Math.min(3, progress.labResults[lab.id]?.hintsUsed || 0); if (current >= 3) return; const saved = progress.labResults[lab.id] || {attempts: 0, bestScore: 0, completed: false, answers: []}; saved.hintsUsed = current + 1; progress.labResults[lab.id] = saved; hints.append(el("p", lab.progressiveHints[current], "course-note")); hintButton.textContent = current === 2 ? "Todas as dicas reveladas" : `Revelar dica ${current + 2}/3`; hintButton.disabled = current === 2; saveProgress(); });
+      hints.className="progressive-hints";
+      hints.append(hintButton); practice.append(hints);
+      const previousAnswers = saved.answers || {};
+      Object.entries(previousAnswers).forEach(([questionId, optionId]) => { const input = document.querySelector(`input[name="lab-${lab.id}-${questionId}"][value="${optionId}"]`); if (input) input.checked = true; });
+      const result = el("div", "", "quiz-result"); result.id = "lab-quiz-result"; result.hidden = true; result.setAttribute("role", "status"); body.append(result);
+      const submit = el("button", "Avaliar conhecimento e prática", "button primary"); submit.type = "button"; submit.addEventListener("click", () => gradeLab(lab, preparedQuiz)); body.append(submit);
+      if (saved.answerSchemaVersion === 2 && Object.keys(previousAnswers).length === lab.questions.length) renderQuestionReview(body, CyberLearningCore.gradeQuestions(preparedQuiz, previousAnswers).items);
+      body.append(labeledBlock("Segurança",lab.safety));
+      document.getElementById("lab-status").textContent = saved.attempts ? `Melhor resultado: ${saved.bestScore}% · prática autodeclarada` : "Aprovação: 3/4 e prática registrada · tentativa salva localmente";
+      prepareReader("lab",[node=>node.classList.contains("lab-practice"),node=>node.matches("h3.quiz-prompt")],["Cenário","Prática","Avaliação"],()=>openLab(lab));
+      byId("lab-dialog").showModal();
+    }
+
+    function gradeLab(lab, questions) {
+      const answers = Object.fromEntries(questions.map(question => [question.id, document.querySelector(`input[name="lab-${lab.id}-${question.id}"]:checked`)?.value || ""])); const result = document.getElementById("lab-quiz-result"); result.hidden = false;
+      if (Object.values(answers).some(answer => !answer)) { result.textContent = "Responda a todas as questões antes de corrigir."; result.dataset.passed = "false"; result.scrollIntoView({block:"center"}); return; }
+      const graded = CyberLearningCore.gradeQuestions(questions, answers); const score = graded.score; const percent = Math.round(score / graded.total * 100); const knowledgePassed = score >= Math.ceil(graded.total * 0.75);
+      const previous = progress.labResults[lab.id] || {}; const checklist = previous.checklist || {};
+      const completion = CyberLearningCore.evaluateLabCompletion({score, total: graded.total, checklist, requiredSteps: lab.practicalSteps.map(step => step.id), evidenceNote: previous.evidenceNote || ""});
+      const practiceDone = completion.stepsPassed && completion.evidencePassed;
+      const passed = completion.passed;
+      progress.labResults[lab.id] = {...previous, completed: Boolean(previous.completed || passed), practicalComplete: Boolean(previous.practicalComplete || passed), knowledgePassed: Boolean(previous.knowledgePassed || knowledgePassed), bestScore: Math.max(previous.bestScore || 0, percent), attempts: (previous.attempts || 0) + 1, hintsUsed: previous.hintsUsed || 0, lastAttemptAt: Date.now(), answers, answerSchemaVersion: 2, wrongQuestionIds: graded.wrong.map(item => item.questionId)};
+      result.dataset.passed = String(passed); result.textContent = `${score}/${graded.total} (${percent}%). ${!knowledgePassed ? "Revise os erros e tente novamente." : !practiceDone ? "Questionário aprovado; para registrar a conclusão, marque as etapas práticas e escreva ao menos 20 caracteres de evidência sintética." : "Questionário e execução prática registrados. A execução declarada não é verificada automaticamente."}`;
+      questions.forEach((question, index) => {
+        const fieldset = document.querySelectorAll("#lab-body .learning-quiz")[index];
+        fieldset.querySelectorAll("input").forEach(input => { input.disabled = true; const label = input.closest("label"); if (input.value === question.correctId) label.dataset.correct = "true"; else if (input.checked) label.dataset.correct = "false"; });
+        fieldset.append(el("p", question.explanation, "quiz-explanation"));
+      });
+      finishGrading("lab",graded);
+
+      saveProgress(); document.getElementById("lab-status").textContent = `Tentativa: ${percent}% · prática ${practiceDone ? "registrada" : "pendente"} · app não verifica execução`; renderHistory(); renderProgress();
+    }
+
+    function renderProjects() {
+      const list = document.getElementById("project-list"); const fragment = document.createDocumentFragment();
+      projectData.projects.forEach(project => {
+        const card = el("article", "", "learning-card"); const saved = progress.projectProgress[project.id] || {completedSteps: [], evidence: {}};
+        const evidenceCount = Object.values(saved.evidence).filter(value => typeof value === "string" && value.trim()).length;
+        card.append(el("span", `${project.level} · ${project.estimatedHours} h`, "learning-eyebrow"), el("h2", project.title), el("p", project.summary), el("p", `${saved.completedSteps.length} etapa(s) autodeclarada(s) · ${evidenceCount} evidência(s) registrada(s); não verificadas pelo app.`, "learning-eyebrow"), labeledBlock("Problema", project.problem), labeledBlock("Competências-alvo", project.competencies.join(" · ")));
+        project.steps.forEach(step => {
+          const row = el("div", "", "project-step"); const label = el("label"); const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.checked = saved.completedSteps.includes(step.id);
+          label.append(checkbox, el("span", `Declarar etapa concluída: ${step.title} — ${step.deliverable}`)); row.append(label, el("p", `Critério: ${step.acceptance}`, "learning-eyebrow"));
+          const evidence = document.createElement("textarea"); evidence.setAttribute("aria-label","Evidência de "+step.title); evidence.maxLength = 4000; evidence.placeholder = "Descreva evidência produzida (não inclua segredos ou dados reais)."; evidence.value = saved.evidence[step.id] || "";
+          checkbox.addEventListener("change", () => updateProjectStep(project.id, step.id, checkbox.checked, evidence.value)); evidence.addEventListener("input", () => updateProjectStep(project.id, step.id, checkbox.checked, evidence.value)); row.append(evidence); card.append(row);
+        });
+        card.append(labeledBlock("Critérios finais", project.acceptanceCriteria.join("\n• ").replace(/^/, "•")), labeledBlock("Segurança", project.safety));
+        const button = el("button", "Baixar modelo README.md", "button primary"); button.type = "button"; button.addEventListener("click", () => exportProjectReadme(project)); card.append(button); organizeProjects(card,project); fragment.append(card);
+      });
+      list.replaceChildren(fragment);
+    }
+
+    function updateProjectStep(projectId, stepId, completed, evidence) {
+      const state = progress.projectProgress[projectId] || {completedSteps: [], evidence: {}};
+      state.completedSteps = [...new Set([...state.completedSteps.filter(id => id !== stepId), ...(completed ? [stepId] : [])])];
+      state.evidence[stepId] = evidence.slice(0, 4000); progress.projectProgress[projectId] = state; saveProgress(); refreshProjectCount(projectId);
+    }
+
+    function exportProjectReadme(project) {
+      const state = progress.projectProgress[project.id] || {completedSteps: []}; const markdown = CyberLearningCore.buildProjectReadme(project, state);
+      const url = URL.createObjectURL(new Blob([markdown], {type: "text/markdown;charset=utf-8"})); const link = document.createElement("a"); link.href = url; link.download = `${project.id}-README.md`; link.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function courseModules() {
+      return [...new Set(courseTasks().map(task => task.module).filter(Boolean))];
+    }
+
+    function populateCheckpointModules() {
+      const select = document.getElementById("checkpoint-module");
+      const previous = select.value;
+      const modules = courseModules().filter(module => Array.isArray(checkpointBank[module]));
+      select.replaceChildren();
+      modules.forEach(module => {
+        const record = progress.checkpoints[module];
+        const option = document.createElement("option");
+        option.value = module;
+        option.textContent = `${module} · ${record?.passed ? "Aprovado" : record?.attempts ? `${record.attempts} tentativa(s)` : "Pendente"}`;
+        select.append(option);
+      });
+      if (modules.includes(previous)) select.value = previous;
+      else select.value = modules.find(module => !progress.checkpoints[module]?.passed) || modules[0] || "";
+    }
+
+    function openCheckpoint(module = document.getElementById("checkpoint-module").value) {
+      const questions = checkpointBank[module];
+      if (!Array.isArray(questions) || !questions.length) {
+        document.getElementById("backup-status").textContent = "Não foi possível abrir o checkpoint deste módulo.";
+        return;
+      }
+      currentCheckpointModule = module;
+      activeCheckpointQuestions = questions.map(question => CyberLearningCore.prepareQuestion(question));
+      checkpointGraded = false;
+      document.getElementById("checkpoint-title").textContent = module;
+      const passingScore = Math.ceil(questions.length * 0.75);
+      document.getElementById("checkpoint-meta").textContent = `${questions.length} questões · aprovação com ${passingScore} acertos · ${progress.checkpoints[module]?.attempts || 0} tentativa(s)`;
+      const moduleLessons = courseTasks().filter(task => task.module === module && !task.optional);
+      const lessonsDone = moduleLessons.filter(task => progress.completed[task.id]).length;
+      document.getElementById("checkpoint-guidance").textContent = `Recomendado após concluir as aulas do módulo (${lessonsDone}/${moduleLessons.length}). São ${questions.length} questões; você precisa de ${passingScore} acertos. Revise as explicações após corrigir.`;
+      const list = document.getElementById("checkpoint-questions");
+      const fragment = document.createDocumentFragment();
+      activeCheckpointQuestions.forEach((question, questionIndex) => {
+        const block = document.createElement("section");
+        block.className = "quiz-question";
+        const prompt = document.createElement("h3");
+        prompt.className = "quiz-prompt";
+        prompt.textContent = `${questionIndex + 1}. ${question.question}`;
+        const options = document.createElement("div");
+        options.className = "quiz-options";
+        question.options.forEach(option => {
+          const label = document.createElement("label");
+          label.className = "quiz-option";
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `checkpoint-${question.id}`;
+          input.value = option.id;
+          input.setAttribute("aria-label", `Questão ${questionIndex + 1}: ${option.text}`);
+          const copy = document.createElement("span");
+          copy.textContent = option.text;
+          label.append(input, copy);
+          options.append(label);
+        });
+        block.append(prompt, options);
+        fragment.append(block);
+      });
+      list.replaceChildren(fragment);
+      const result = document.getElementById("checkpoint-result");
+      result.hidden = true;
+      result.textContent = "";
+      document.getElementById("checkpoint-submit").textContent = "Corrigir checkpoint";
+      document.getElementById("checkpoint-submit").disabled = false;
+      const previous = progress.checkpoints[module];
+      if (previous?.answerSchemaVersion === 2 && Object.keys(previous.answers || {}).length === questions.length) {
+        const prior = CyberLearningCore.gradeQuestions(activeCheckpointQuestions, previous.answers);
+        result.hidden = false;
+        result.textContent = `Última tentativa: ${prior.score}/${prior.total}. A revisão anterior continua salva; corrigir outra tentativa substituirá a seleção anterior.`;
+        renderQuestionReview(result, CyberLearningCore.selectReviewItems(prior.items, previous.wrongQuestionIds || []));
+      }
+      checkpointDialog.showModal();
+      checkpointDialog.querySelector(".dialog-body").scrollTop=0;
+    }
+
+    function gradeCheckpoint() {
+      if (checkpointGraded) {
+        const module = currentCheckpointModule;
+        checkpointDialog.close();
+        openCheckpoint(module);
+        return;
+      }
+      const questions = activeCheckpointQuestions;
+      const blocks = [...document.querySelectorAll("#checkpoint-questions .quiz-question")];
+      const answers = Object.fromEntries(questions.map(question => [question.id, document.querySelector(`input[name="checkpoint-${question.id}"]:checked`)?.value || ""]));
+      if (Object.values(answers).some(answer => !answer)) {
+        const result = document.getElementById("checkpoint-result");
+        result.hidden = false;
+        result.dataset.passed = "false";
+        result.textContent = "Responda às quatro questões antes de corrigir.";
+        result.scrollIntoView({block:"center"});
+        return;
+      }
+      const graded = CyberLearningCore.gradeQuestions(questions, answers);
+      const score = graded.score;
+      const attemptPassed = score >= Math.ceil(questions.length * 0.75);
+      const previous = progress.checkpoints[currentCheckpointModule] || {};
+      progress.checkpoints[currentCheckpointModule] = {
+        passed: Boolean(previous.passed || attemptPassed),
+        score,
+        bestScore: Math.max(Number(previous.bestScore) || 0, score),
+        attempts: (Number(previous.attempts) || 0) + 1,
+        lastAttemptAt: Date.now(), answers, answerSchemaVersion: 2, wrongQuestionIds: graded.wrong.map(item => item.questionId)
+      };
+      progress.history.unshift({type: "checkpoint", module: currentCheckpointModule, score, passed: attemptPassed, at: Date.now()});
+      progress.history = progress.history.slice(0, 500);
+      saveProgress();
+      questions.forEach((question, questionIndex) => {
+        const block = blocks[questionIndex];
+        block.querySelectorAll("input").forEach(input => {
+          input.disabled = true;
+          const label = input.closest(".quiz-option");
+          if (input.value === question.correctId) label.dataset.correct = "true";
+          else if (input.checked) label.dataset.correct = "false";
+        });
+        const explanation = document.createElement("p");
+        explanation.className = "quiz-explanation";
+        explanation.textContent = question.explanation;
+        block.append(explanation);
+      });
+      const result = document.getElementById("checkpoint-result");
+      result.hidden = false;
+      result.dataset.passed = String(attemptPassed);
+      result.textContent = attemptPassed
+        ? `Aprovado: ${score}/${questions.length}. O melhor resultado deste módulo agora é ${progress.checkpoints[currentCheckpointModule].bestScore}/${questions.length}.`
+        : `${score}/${questions.length} nesta tentativa. São necessários ${Math.ceil(questions.length * 0.75)} acertos; revise os erros e tente novamente.`;
+      renderQuestionReview(result, CyberLearningCore.selectReviewItems(graded.items, graded.wrong.map(item => item.questionId)));
+      result.scrollIntoView({block:"start"});
+      checkpointGraded = true;
+      document.getElementById("checkpoint-submit").textContent = "Tentar novamente";
+      document.getElementById("checkpoint-submit").disabled = false;
+      populateCheckpointModules();
+      renderProgress();
+    }
+
+    function createBackupSnapshot() {
+      const snapshot = JSON.parse(JSON.stringify(progress));
+      if (snapshot.activeSession) {
+        const session = snapshot.activeSession;
+        const endedAt = Date.now();
+        const entry = {taskId: session.taskId, title: session.title, startedAt: Number(session.startedAt) || endedAt, endedAt, seconds: Math.max(0, Math.floor((endedAt - Number(session.startedAt)) / 1000))};
+        snapshot.sessions.unshift(entry);
+        snapshot.history.unshift({type: "study", ...entry, at: endedAt});
+        snapshot.activeSession = null;
+      }
+      return {format: "cyber-study-hub-backup", version: 1, exportedAt: new Date().toISOString(), progress: snapshot};
+    }
+
+    function migrateStoredAssessments() {
+      courseData.modules.flatMap(module => module.lessons || []).forEach(lesson => {
+        const record = progress.lessonResults[lesson.id];
+        if (record) progress.lessonResults[lesson.id] = CyberLearningCore.migrateQuizRecord(record, lesson.quiz);
+      });
+      labData.labs.forEach(lab => {
+        const record = progress.labResults[lab.id];
+        if (record) progress.labResults[lab.id] = CyberLearningCore.migrateQuizRecord(record, lab.questions);
+      });
+      Object.entries(checkpointBank).forEach(([module, questions]) => {
+        const record = progress.checkpoints[module];
+        if (record) progress.checkpoints[module] = CyberLearningCore.migrateQuizRecord(record, questions);
+      });
+      saveProgress();
+    }
+
+    function exportBackup() {
+      const data = JSON.stringify(createBackupSnapshot(), null, 2);
+      const url = URL.createObjectURL(new Blob([data], {type: "application/json"}));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Cyber-Study-Hub-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      document.getElementById("backup-status").textContent = "Backup exportado com progresso, notas e histórico.";
+    }
+
+    function parseBackupProgress(raw) {
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("O arquivo não contém dados de progresso válidos.");
+      const taskById = new Map(tasks.map(task => [task.id, task]));
+      const moduleSet = new Set(courseModules());
+      const timestamp = value => {
+        const number = Number(value);
+        return Number.isFinite(number) && number > 0 && number < 4102444800000 ? number : null;
+      };
+      const clean = {completed: {}, started: {}, notes: {}, checkpoints: {}, lessonResults: {}, labResults: {}, projectProgress: {}, flashcards: {}, pathwayProgress: {}, sessions: [], history: [], activeSession: null};
+      ["completed", "started"].forEach(field => {
+        const source = raw[field] && typeof raw[field] === "object" ? raw[field] : {};
+        Object.entries(source).forEach(([id, value]) => {
+          const at = timestamp(value);
+          if (taskById.has(id) && at) clean[field][id] = at;
+        });
+      });
+      const noteSource = raw.notes && typeof raw.notes === "object" ? raw.notes : {};
+      Object.entries(noteSource).forEach(([id, value]) => {
+        if (taskById.has(id) && typeof value === "string") clean.notes[id] = value.slice(0, 12000);
+      });
+      const checkpointSource = raw.checkpoints && typeof raw.checkpoints === "object" ? raw.checkpoints : {};
+      Object.entries(checkpointSource).forEach(([module, record]) => {
+        if (!moduleSet.has(module) || !record || typeof record !== "object") return;
+        const score = Number(record.score);
+        const bestScore = Number(record.bestScore);
+        const attempts = Number(record.attempts);
+        const validBest = Number.isInteger(bestScore) && bestScore >= 0 && bestScore <= 4 ? bestScore : 0;
+        const base = {
+          passed: record.passed === true && validBest >= 3 && Number.isInteger(attempts) && attempts > 0,
+          score: Number.isInteger(score) && score >= 0 && score <= 4 ? score : 0,
+          bestScore: validBest,
+          attempts: Number.isInteger(attempts) && attempts >= 0 && attempts <= 10000 ? attempts : 0,
+          lastAttemptAt: timestamp(record.lastAttemptAt) || 0
+        };
+        const migrated = CyberLearningCore.migrateQuizRecord({...base, answers: record.answers, answerSchemaVersion: record.answerSchemaVersion}, checkpointBank[module] || []);
+        clean.checkpoints[module] = migrated;
+      });
+      const lessonsById = new Map(courseData.modules.flatMap(module => module.lessons || []).map(lesson => [lesson.id, lesson]));
+      Object.entries(raw.lessonResults && typeof raw.lessonResults === "object" ? raw.lessonResults : {}).forEach(([id, record]) => {
+        const lesson = lessonsById.get(id);
+        if (!lesson || !record || typeof record !== "object") return;
+        const base = {completed: record.completed === true, bestScore: Math.max(0, Math.min(100, Number(record.bestScore) || 0)), attempts: Math.max(0, Math.min(10000, Number(record.attempts) || 0)), lastAttemptAt: timestamp(record.lastAttemptAt) || 0};
+        clean.lessonResults[id] = CyberLearningCore.migrateQuizRecord({...base, answers: record.answers, answerSchemaVersion: record.answerSchemaVersion}, lesson.quiz);
+      });
+      const labsById = new Map(labData.labs.map(lab => [lab.id, lab]));
+      Object.entries(raw.labResults && typeof raw.labResults === "object" ? raw.labResults : {}).forEach(([id, record]) => {
+        const lab = labsById.get(id);
+        if (!lab || !record || typeof record !== "object") return;
+        const base = {completed: record.completed === true, knowledgePassed: record.knowledgePassed === true, practicalComplete: record.practicalComplete === true, bestScore: Math.max(0, Math.min(100, Number(record.bestScore) || 0)), attempts: Math.max(0, Math.min(10000, Number(record.attempts) || 0)), hintsUsed: Math.max(0, Math.min(3, Number(record.hintsUsed) || 0)), lastAttemptAt: timestamp(record.lastAttemptAt) || 0, evidenceNote: typeof record.evidenceNote === "string" ? record.evidenceNote.slice(0, 2000) : ""};
+        const migrated = CyberLearningCore.migrateQuizRecord({...base, answers: record.answers, answerSchemaVersion: record.answerSchemaVersion}, lab.questions);
+        migrated.checklist = Object.fromEntries(lab.practicalSteps.map(step => [step.id, record.checklist?.[step.id] === true]));
+        clean.labResults[id] = migrated;
+      });
+      const projectById = new Map(projectData.projects.map(project => [project.id, project]));
+      Object.entries(raw.projectProgress && typeof raw.projectProgress === "object" ? raw.projectProgress : {}).forEach(([id, record]) => {
+        const project = projectById.get(id);
+        if (!project || !record || typeof record !== "object") return;
+        const steps = new Set((Array.isArray(record.completedSteps) ? record.completedSteps : []).filter(step => project.steps.some(item => item.id === step)));
+        const evidence = {};
+        project.steps.forEach(step => { if (typeof record.evidence?.[step.id] === "string") evidence[step.id] = record.evidence[step.id].slice(0, 4000); });
+        clean.projectProgress[id] = {completedSteps: [...steps], evidence};
+      });
+      (Array.isArray(raw.sessions) ? raw.sessions : []).slice(0, 500).forEach(item => {
+        if (!item || !taskById.has(item.taskId)) return;
+        const startedAt = timestamp(item.startedAt);
+        const endedAt = timestamp(item.endedAt);
+        if (!startedAt || !endedAt || endedAt < startedAt || endedAt - startedAt > 2592000000) return;
+        const task = taskById.get(item.taskId);
+        clean.sessions.push({taskId: task.id, title: task.title, startedAt, endedAt, seconds: Math.floor((endedAt - startedAt) / 1000)});
+      });
+      (Array.isArray(raw.history) ? raw.history : []).slice(0, 500).forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const at = timestamp(item.at);
+        if (!at) return;
+        if (["study", "complete", "reopen"].includes(item.type) && taskById.has(item.taskId)) {
+          const task = taskById.get(item.taskId);
+          clean.history.push({type: item.type, taskId: task.id, title: task.title, at,
+            ...(item.type === "study" ? {startedAt: timestamp(item.startedAt) || at, endedAt: timestamp(item.endedAt) || at, seconds: Math.min(2592000, Math.max(0, Number(item.seconds) || 0))} : {})});
+        } else if (item.type === "checkpoint" && moduleSet.has(item.module)) {
+          const score = Number(item.score);
+          if (Number.isInteger(score) && score >= 0 && score <= 4) clean.history.push({type: "checkpoint", module: item.module, title: item.module, score, passed: item.passed === true && score >= 3, at});
+        }
+      });
+      const flashcardIds = new Set((studyToolsData.flashcards || []).map(card => card.id));
+      Object.entries(raw.flashcards && typeof raw.flashcards === "object" ? raw.flashcards : {}).forEach(([id, record]) => {
+        if (!flashcardIds.has(id) || !record || typeof record !== "object") return;
+        clean.flashcards[id] = {repetitions: Math.max(0, Math.min(1000, Number(record.repetitions) || 0)), intervalDays: Math.max(0, Math.min(60, Number(record.intervalDays) || 0)), ease: Math.max(1.3, Math.min(2.8, Number(record.ease) || 2.3)), dueAt: timestamp(record.dueAt) || Date.now(), lastRating: Math.max(0, Math.min(3, Number(record.lastRating) || 0)), reviews: Math.max(0, Math.min(10000, Number(record.reviews) || 0))};
+      });
+      const pathwaysById = new Map(courseData.pathways.map(item => [item.id, item]));
+      Object.entries(raw.pathwayProgress && typeof raw.pathwayProgress === "object" ? raw.pathwayProgress : {}).forEach(([id, record]) => {
+        const pathway = pathwaysById.get(id); if (!pathway || !record || typeof record !== "object") return;
+        clean.pathwayProgress[id] = Object.fromEntries((pathway.milestones || []).map((_, index) => [String(index), record[String(index)] === true]));
+      });
+      clean.training = CyberLearningCore.cleanTraining(raw.training, courseData, labData);
+      return clean;
+    }
+
+    function mergeBackupProgress(imported) {
+      const current = progress;
+      const merged = {
+        completed: {...imported.completed}, started: {...imported.started}, notes: {...imported.notes},
+        checkpoints: {...imported.checkpoints}, lessonResults: {...imported.lessonResults}, labResults: {...imported.labResults}, projectProgress: {...imported.projectProgress}, flashcards: {...imported.flashcards}, pathwayProgress: {...imported.pathwayProgress}, sessions: [], history: [], activeSession: current.activeSession
+      };
+      merged.training = CyberLearningCore.mergeTraining(current.training, imported.training);
+      merged.flashcards = CyberLearningCore.mergeFlashcardSchedules(current.flashcards, imported.flashcards);
+      Object.entries(current.pathwayProgress || {}).forEach(([id, steps]) => { merged.pathwayProgress[id] = {...merged.pathwayProgress[id], ...steps}; });
+      const events = (state, taskId) => state.history.filter(item => item.taskId === taskId && ["complete", "reopen"].includes(item.type)).sort((a, b) => Number(b.at) - Number(a.at))[0];
+      tasks.forEach(task => {
+        const currentEvent = events(current, task.id);
+        const importedEvent = events(imported, task.id);
+        const currentStatus = currentEvent ? currentEvent.at : Number(current.completed[task.id]) || 0;
+        const importedStatus = importedEvent ? importedEvent.at : Number(imported.completed[task.id]) || 0;
+        if (currentStatus >= importedStatus) {
+          if (current.completed[task.id]) merged.completed[task.id] = current.completed[task.id];
+          else delete merged.completed[task.id];
+        } else if (imported.completed[task.id]) merged.completed[task.id] = imported.completed[task.id];
+        else delete merged.completed[task.id];
+        const startedAt = Math.max(Number(current.started[task.id]) || 0, Number(imported.started[task.id]) || 0);
+        if (startedAt) merged.started[task.id] = startedAt;
+        if (current.notes[task.id]) merged.notes[task.id] = current.notes[task.id];
+      });
+      courseModules().forEach(module => {
+        const a = current.checkpoints[module];
+        const b = imported.checkpoints[module];
+        if (!a) return;
+        if (!b) { merged.checkpoints[module] = a; return; }
+        merged.checkpoints[module] = {...CyberLearningCore.mergeQuizRecords(a, b), passed: Boolean(a.passed || b.passed)};
+      });
+      ["lessonResults", "labResults"].forEach(field => {
+        Object.entries(current[field] || {}).forEach(([id, local]) => {
+          const incoming = merged[field][id];
+          if (!incoming) { merged[field][id] = local; return; }
+          merged[field][id] = CyberLearningCore.mergeQuizRecords(local, incoming, {lab: field === "labResults"});
+        });
+      });
+      Object.entries(current.projectProgress || {}).forEach(([id, local]) => {
+        const incoming = merged.projectProgress[id];
+        if (!incoming) { merged.projectProgress[id] = local; return; }
+        merged.projectProgress[id] = {completedSteps: [...new Set([...incoming.completedSteps, ...local.completedSteps])], evidence: {...incoming.evidence, ...local.evidence}};
+      });
+      const uniqueBy = (items, keyOf) => [...new Map(items.map(item => [keyOf(item), item])).values()];
+      merged.sessions = uniqueBy([...current.sessions, ...imported.sessions], item => `${item.taskId}:${item.startedAt}:${item.endedAt}`).sort((a, b) => b.endedAt - a.endedAt).slice(0, 500);
+      merged.history = uniqueBy([...current.history, ...imported.history], item => `${item.type}:${item.taskId || item.module}:${item.at}:${item.score ?? ""}`).sort((a, b) => Number(b.at) - Number(a.at)).slice(0, 500);
+      return merged;
+    }
+
+    async function importBackup(file) {
+      const status = document.getElementById("backup-status");
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { status.textContent = "Arquivo muito grande. O limite do backup é 5 MB."; return; }
+      try {
+        const backup = JSON.parse(await file.text());
+        if (backup.format !== "cyber-study-hub-backup" || backup.version !== 1) throw new Error("Este arquivo não é um backup compatível do Cyber Study Hub.");
+        progress = mergeBackupProgress(parseBackupProgress(backup.progress));
+        saveProgress();
+        populateCheckpointModules();
+        render();
+        renderProgress();
+        renderFlashcard(); renderGlossary(document.getElementById("glossary-search").value); renderStudyResources();
+        status.textContent = "Backup importado e combinado com seu progresso atual. Notas locais existentes foram preservadas.";
+      } catch (error) {
+        status.textContent = error.message || "Não foi possível importar esse arquivo.";
+      }
+    }
+
+    function renderProgress() {
+      const lessons = courseTasks();
+      const structuredLessons = courseData.modules.flatMap(module => module.lessons || []);
+      const metrics = CyberLearningCore.calculateLearningMetrics({tasks, course: courseData, progress});
+      const percentage = metrics.contentTotal ? Math.round(metrics.contentDone / metrics.contentTotal * 100) : 0;
+      const modules = [...new Set(lessons.map(task => task.module).filter(Boolean))];
+      const checkpointCount = modules.filter(module => progress.checkpoints[module]?.passed).length;
+      const studiedSeconds = progress.sessions.reduce((sum, session) => sum + (Number(session.seconds) || 0), 0) +
+        (progress.activeSession ? Math.floor((Date.now() - Number(progress.activeSession.startedAt)) / 1000) : 0);
+      document.getElementById("course-percent").textContent = `${percentage}%`;
+      document.getElementById("course-progress").setAttribute("aria-valuenow", String(percentage));
+      document.getElementById("course-progress-fill").style.transform = `scaleX(${percentage / 100})`;
+      document.getElementById("course-progress-label").textContent = `Conteúdo estudado: ${metrics.contentDone} de ${metrics.contentTotal} atividades`;
+      const pending = lessons.filter(task=>!progress.completed[task.id]);
+      const next = pending.filter(task=>progress.started[task.id]).sort((a,b)=>progress.started[b.id]-progress.started[a.id])[0] || pending[0];
+      document.getElementById("course-next-label").textContent = next ? `Próxima: ${next.title}` : "Trilha concluída";
+      const hours = Math.floor(studiedSeconds / 3600);
+      const minutes = Math.floor((studiedSeconds % 3600) / 60);
+      document.getElementById("course-time").textContent = hours ? `${hours}h ${minutes}min` : `${minutes} min`;
+      document.getElementById("course-streak").textContent = currentStreak() + (currentStreak() === 1 ? " dia" : " dias");
+      document.getElementById("course-modules").textContent = `${checkpointCount}/${modules.length}`;
+      document.getElementById("course-assessments").textContent = `${metrics.passedLessons}/${structuredLessons.length}`;
+      document.getElementById("course-labs").textContent = `${metrics.labs}/${labData.labs.length}`;
+      document.getElementById("course-projects").textContent = `${metrics.projectsWithEvidence}/${projectData.projects.length}`;
+      document.getElementById("course-evidence").textContent = String(metrics.evidence);
+      document.getElementById("checkpoint-progress").textContent = `${checkpointCount} de ${modules.length} módulos validados`;
+      [1, 2, 3].forEach(index => {
+        const phaseTasks = lessons.filter(task => task.phase.startsWith(`Fase ${index} `));
+        const phaseDone = phaseTasks.filter(task => progress.completed[task.id]).length;
+        const label = document.querySelector(`[data-phase-label="${index}"]`);
+        const fill = document.querySelector(`[data-phase-fill="${index}"]`);
+        if (label) label.textContent = phaseDone+" de "+phaseTasks.length+" atividades";
+        byId("stage-pct-"+index).textContent = Math.round(100*phaseDone/(phaseTasks.length||1))+"%";
+        if (fill) fill.style.transform = `scaleX(${phaseTasks.length ? phaseDone / phaseTasks.length : 0})`;
+      });
+      populateCheckpointModules();
+      renderActiveStudy();
+      renderHistory();
+      updateDashboard(next,metrics,percentage);
+      renderAcademy(); renderLabs(); renderProjects();
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      const toggle = document.getElementById("theme-toggle");
+      toggle.title = isDark ? "Ativar modo claro" : "Ativar modo escuro";
+      toggle.setAttribute("aria-label",toggle.title);
+      toggle.replaceChildren(icon(isDark?"sun":"moon"));
+      document.querySelector('meta[name="theme-color"]').content = isDark?"#0b111d":"#f4f7fb";
+      try { localStorage.setItem("cyber-study-theme", isDark ? "dark" : "light"); } catch {}
+    }
+
+    function openTask(task) {
+      activeTask = task;
+      document.getElementById("dialog-module").textContent = task.module || phaseLabel(task.phase);
+      document.getElementById("dialog-tags").textContent = `${task.period} · ${phaseLabel(task.phase)}${task.optional ? " · Opcional" : ""}`;
+      document.getElementById("dialog-title").textContent = task.title;
+      formatInlineCode(byId("dialog-instructions"), task.instructions);
+      const linked = structuredLessonForTask(task.id);
+      byId("task-lesson").hidden = !linked;
+      if (linked) {
+        const button=el("button",linked.lesson.title,"text-link");
+        button.prepend(icon("graduation-cap"));
+        button.onclick=()=>{dialog.close();openLesson(linked.module,linked.lesson)};
+        byId("task-lesson").replaceChildren(button,el("p",progress.lessonResults[linked.lesson.id]?.completed?"Questionário aprovado.":"Conclua a aula guiada e passe no questionário para registrar esta atividade.","course-note"));
+      }
+      formatInlineCode(byId("dialog-criteria"), task.criteria || "Confira a entrega ao final da atividade.");
+      byId("dialog-outcome").previousElementSibling.textContent = task.outcomeLabel || "O que guardar";
+      document.getElementById("dialog-outcome").textContent = task.outcome || "Sem entrega especificada.";
+      
+      document.getElementById("dialog-notes").value = progress.notes[task.id] || "";
+      document.getElementById("dialog-notes").oninput = event => {
+        progress.notes[task.id] = event.target.value;
+        saveProgress();
+      };
+      updateDialogState(task);
+      dialog.showModal();
+      dialog.querySelector(".dialog-body").scrollTop=0;
+    }
+
+    function taskRow(task) {
+      const row = document.createElement("article");
+      row.className = "task-row";
+      const main = document.createElement("div");
+      main.className = "task-main";
+      const meta = document.createElement("div");
+      meta.className = "task-meta";
+      const period = document.createElement("span");
+      period.textContent = task.period;
+      const phaseName = document.createElement("span");
+      phaseName.textContent = phaseLabel(task.phase);
+      meta.append(period, phaseName);
+      if (task.optional) {
+        const optional = document.createElement("span");
+        optional.className = "optional";
+        optional.textContent = "Opcional";
+        meta.append(optional);
+      }
+      const title = document.createElement("button");
+      title.className = "task-title";
+      title.type = "button";
+      title.textContent = task.title;
+      title.addEventListener("click", () => openTask(task));
+      const outcome = document.createElement("div");
+      outcome.className = "task-outcome";
+      outcome.textContent = task.summary || (task.outcomeLabel ? task.outcomeLabel+" — "+task.outcome : task.outcome) || task.module || "Abra para ver os detalhes da atividade.";
+      main.append(meta, title, outcome);
+
+      const side = document.createElement("div");
+      side.className = "task-side";
+      const label = document.createElement("span");
+      const state = getTaskState(task);
+      label.className = "task-state";
+      label.dataset.state = state;
+      label.textContent = state === "done" ? "Concluída" : state === "doing" ? "Em andamento" : state === "routine" ? "Recorrente" : "Não iniciada";
+      const button = document.createElement("button");
+      button.className = "study-button";
+      button.type = "button";
+      button.textContent = "Estudar";
+      button.setAttribute("aria-label", `Estudar: ${task.title}`);
+      button.addEventListener("click", () => openTask(task));
+      side.append(label, button);
+      row.append(icon(taskIcon(task),"row-icon"),main, side);
+      return row;
+    }
+
+    function addFilters() {
+      const periodSelect = document.getElementById("period-filter");
+      periodOrder.filter(period => tasks.some(task => task.period === period)).forEach(period => {
+        const option = document.createElement("option");
+        option.value = period;
+        option.textContent = period;
+        periodSelect.append(option);
+      });
+      const phaseFilters = document.getElementById("phase-filters");
+      ["", ...new Set(tasks.map(task => task.phase))].forEach(name => {
+        const button = document.createElement("button");
+        button.className = "filter";
+        button.type = "button";
+        button.textContent = name ? phaseLabel(name) : "Todas as etapas";
+        button.dataset.phase = name;
+        button.setAttribute("aria-pressed", String(!button.dataset.phase));
+        button.addEventListener("click", () => {
+          phase = button.dataset.phase;
+          document.querySelectorAll(".filter").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+          render();
+        });
+        phaseFilters.append(button);
+      });
+    }
+
+    function render() {
+      const query=normalize(byId("search").value);
+      const status=byId("status-filter").value;
+      const period = document.getElementById("period-filter").value;
+      const visible = tasks.filter(task => {
+        const text = normalize([task.title,task.summary,task.module,task.outcome,task.instructions,phaseLabel(task.phase),task.period].join(" "));
+        return (!status || getTaskState(task)===status) && (!phase || task.phase === phase) && (!period || task.period === period) && (!query || text.includes(query));
+      });
+      taskList.replaceChildren();
+      if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Nenhuma atividade corresponde aos filtros. Tente outro termo ou limpe os filtros.";
+        taskList.append(empty);
+      } else {
+        const fragment = document.createDocumentFragment();
+        visible.forEach(task => fragment.append(taskRow(task)));
+        taskList.append(fragment);
+      }
+      document.getElementById("result-count").textContent = `${visible.length} ${visible.length === 1 ? "atividade" : "atividades"}`;
+      const recurring = visible.filter(task => task.daily).length;
+      document.getElementById("routine-count").textContent = recurring ? `${recurring} práticas recorrentes` : "";
+    }
+
+    function bindInteractions() {
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+      });
+      document.querySelectorAll("[data-dialog-close]").forEach(button => button.addEventListener("click", () => document.getElementById(button.dataset.dialogClose).close()));
+      document.getElementById("lesson-complete").addEventListener("click", () => {
+        if (!activeLessonId || !progress.lessonResults[activeLessonId]?.completed) return;
+        const lesson = courseData.modules.flatMap(module => module.lessons).find(item => item.id === activeLessonId);
+        if (!lesson) return;
+        const task = tasks.find(item => item.id === lesson.taskId);
+        if(task?.daily){byId("lesson-dialog").close();return;}
+        if(task && progress.activeSession?.taskId===task.id) finishSession(false);
+        if (task && !progress.completed[task.id]) {
+          progress.completed[task.id] = Date.now(); progress.history.unshift({type: "complete", taskId: task.id, title: task.title, at: Date.now()});
+          progress.history = progress.history.slice(0, 500);
+        }
+        document.getElementById("lesson-complete").disabled = true;
+        document.getElementById("lesson-complete").textContent = "Aula aprovada · tarefa concluída ✓";
+        saveProgress(); render(); renderProgress();
+      });
+      document.getElementById("search").addEventListener("input", render);
+      document.getElementById("global-search").addEventListener("input", renderGlobalSearch);
+      document.getElementById("glossary-search").addEventListener("input", event => renderGlossary(event.target.value));
+      document.getElementById("flashcard-reveal").addEventListener("click", revealFlashcard);
+      document.querySelectorAll("[data-rating]").forEach(button => button.addEventListener("click", () => rateFlashcard(Number(button.dataset.rating))));
+      document.getElementById("period-filter").addEventListener("change", render);
+      document.getElementById("clear-filters").addEventListener("click", () => {
+        phase = "";
+        document.getElementById("search").value = "";
+        byId("status-filter").value="";
+        document.getElementById("period-filter").value = "";
+        document.querySelectorAll(".filter").forEach(item => item.setAttribute("aria-pressed", String(!item.dataset.phase)));
+        render();
+      });
+      document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
+      document.getElementById("session-finish").addEventListener("click", () => {
+        finishSession();
+        if (activeTask) updateDialogState(activeTask);
+      });
+      document.getElementById("checkpoint-open").addEventListener("click", () => openCheckpoint());
+      document.getElementById("checkpoint-submit").addEventListener("click", gradeCheckpoint);
+      document.getElementById("checkpoint-close").addEventListener("click", () => checkpointDialog.close());
+      document.getElementById("checkpoint-close-footer").addEventListener("click", () => checkpointDialog.close());
+
+      document.getElementById("backup-export").addEventListener("click", exportBackup);
+      document.getElementById("backup-import-button").addEventListener("click", () => document.getElementById("backup-file").click());
+      document.getElementById("backup-file").addEventListener("change", event => {
+        importBackup(event.target.files?.[0]);
+        event.target.value = "";
+      });
+
+      window.addEventListener("pagehide", () => finishSession(false));
+    }
+
+    async function init() {
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem("cyber-study-theme") || "dark"; } catch {}
+      applyTheme(savedTheme);
+      try {
+        const response = await fetch("./tasks.json", {cache: "no-store"});
+        if (!response.ok) throw new Error("Não foi possível carregar as atividades.");
+        tasks = await response.json();
+        const checkpointResponse = await fetch("./checkpoints.json", {cache: "no-store"});
+        if (!checkpointResponse.ok) throw new Error("Não foi possível carregar os checkpoints do curso.");
+        checkpointBank = await checkpointResponse.json();
+        try {
+          [courseData,labData,projectData,studyToolsData] = await Promise.all(
+            ["course.json","labs.json","projects.json","study-tools.json"].map(async file=>{
+              const response=await fetch("./"+file,{cache:"no-store"});
+              if(!response.ok) throw new Error("Não foi possível carregar "+file+".");
+              return response.json();
+            })
+          );
+          const contentErrors = CyberLearningCore.validateLearningData({course: courseData, tasks, labs: labData, projects: projectData, checkpoints: checkpointBank});
+          contentErrors.push(...CyberLearningCore.validateStudyTools(studyToolsData));
+          if (contentErrors.length) throw new Error(`Conteúdo do curso inválido: ${contentErrors.join("; ")}`);
+          progress.training = CyberLearningCore.cleanTraining(progress.training, courseData, labData);
+          migrateStoredAssessments();
+        } catch (learningError) {
+          courseData = {modules: [], pathways: []}; labData = {labs: []}; projectData = {projects: []};
+          document.getElementById("academy-list").replaceChildren(el("div", `Aulas indisponíveis: ${learningError.message}. As tarefas e o histórico continuam disponíveis.`, "learning-message"));
+          document.getElementById("lab-list").replaceChildren(el("div", "Laboratórios indisponíveis. As tarefas e o histórico continuam disponíveis.", "learning-message"));
+          document.getElementById("project-list").replaceChildren(el("div", "Projetos indisponíveis. As tarefas e o histórico continuam disponíveis.", "learning-message"));
+          byId("load-warning").hidden=false;
+          byId("load-warning").textContent="Alguns materiais não carregaram. Você ainda pode acessar atividades e histórico.";
+        }
+        if (progress.activeSession) {
+          const recoveryTime = Number(progress.activeSession.heartbeatAt) || Number(progress.activeSession.startedAt) || Date.now();
+          finishSession(false, recoveryTime);
+        }
+        document.getElementById("fact-tasks").textContent = tasks.length;
+        const recurringCount = tasks.filter(task => task.daily).length;
+        document.querySelector("#routine-note strong").textContent = `Inglês · ${recurringCount} atividades recorrentes`;
+        addFilters();
+        bindInteractions();
+        installWorkspace();
+        renderFlashcard(); renderGlossary(); renderStudyResources();
+        render();
+        renderProgress();
+      } catch (error) {
+        document.getElementById("focus-period").textContent = "A trilha não carregou";
+        document.getElementById("focus-title").textContent = "Não foi possível abrir as atividades";
+        document.getElementById("focus-copy").textContent = "Atualize a página para tentar carregar novamente as atividades locais.";
+        document.getElementById("result-count").textContent = error.message;
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Confira sua conexão e recarregue esta página.";
+        taskList.replaceChildren(empty);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
+
+

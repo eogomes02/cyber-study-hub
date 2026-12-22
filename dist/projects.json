@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "python-auth-log-analyzer",
+      "title": "Analisador local de eventos de autenticação",
+      "summary": "Construa um programa pequeno que lê uma amostra autorizada, valida linhas e resume eventos sem afirmar mais do que os dados sustentam.",
+      "problem": "Logs de autenticação são ruidosos e difíceis de comparar manualmente. O programa deve padronizar um conjunto de eventos e destacar padrões para triagem, mantendo visíveis limitações e erros de parsing.",
+      "context": "Um analista júnior precisa transformar observações em um resumo reprodutível, explicar critérios de detecção e evitar compartilhar dados sensíveis.",
+      "level": "Iniciante → intermediário",
+      "estimatedHours": 8,
+      "prerequisites": [
+        "Linux e arquivos",
+        "Git básico",
+        "Python: variáveis, condicionais, laços e funções"
+      ],
+      "competencies": [
+        "Parsing defensivo",
+        "Testes de borda",
+        "Comunicação de evidências",
+        "Higiene de dados e Git"
+      ],
+      "technologies": [
+        "Python 3 standard library",
+        "Git",
+        "pytest ou unittest (escolha uma e documente)"
+      ],
+      "requirements": [
+        "Ler arquivo UTF-8 linha a linha.",
+        "Validar campos e timestamps esperados.",
+        "Contar falhas por origem e por janela configurável.",
+        "Separar eventos aceitos de falhas.",
+        "Reportar linhas inválidas sem executar seu conteúdo.",
+        "Gerar resumo determinístico em texto ou JSON."
+      ],
+      "architecture": "Arquivo sintético/explicitamente autorizado → leitor linha a linha → parser validado → agregador por janela → resumo com contagens, linhas ignoradas e limitações. Não inclua envio de rede, execução de shell nem armazenamento de credenciais.",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "Definir escopo e entradas",
+          "deliverable": "README inicial com origem e formato de amostra sintética",
+          "acceptance": "A origem é sintética ou explicitamente autorizada; campos e fuso estão descritos."
+        },
+        {
+          "id": "parser",
+          "title": "Implementar parser validado",
+          "deliverable": "Função testável que converte linhas reconhecidas em registros",
+          "acceptance": "Linha inválida não é executada e não interrompe a análise inteira."
+        },
+        {
+          "id": "detection",
+          "title": "Criar resumo de eventos",
+          "deliverable": "Contagens separadas para falha/sucesso por origem e janela",
+          "acceptance": "O resultado não chama uma contagem de ataque confirmado e informa a janela usada."
+        },
+        {
+          "id": "tests",
+          "title": "Cobrir casos normais e de borda",
+          "deliverable": "Testes para evento conhecido, linha malformada, arquivo vazio e timestamps fora de ordem",
+          "acceptance": "Os casos passam localmente e o comando usado está documentado."
+        },
+        {
+          "id": "report",
+          "title": "Documentar evidências e limites",
+          "deliverable": "Relatório curto com exemplo, arquitetura, teste, limitação e captura redigida",
+          "acceptance": "Outra pessoa consegue reproduzir com dados sintéticos sem receber credenciais nem dados pessoais."
+        }
+      ],
+      "acceptanceCriteria": [
+        "Entradas conhecidas geram contagens esperadas reproduzivelmente.",
+        "Entrada malformada é contabilizada e não executada.",
+        "Arquivo vazio e campo ausente têm comportamento documentado.",
+        "Testes cobrem parser e resumo.",
+        "Saída distingue observação, hipótese e conclusão.",
+        "README inclui ambiente, uso, exemplo, testes e limitações.",
+        "Nenhum segredo, log real ou dado pessoal é incluído no repositório."
+      ],
+      "interviewPrompts": [
+        "Como você separou parsing de detecção?",
+        "Que falsos positivos este resumo pode gerar?",
+        "O que você faria se os timestamps de fontes diferentes não estivessem sincronizados?",
+        "Quais dados você removeu antes de publicar e por quê?"
+      ],
+      "readmeSections": [
+        "Problema e escopo",
+        "Arquitetura",
+        "Pré-requisitos",
+        "Como executar",
+        "Exemplo sintético de entrada e saída",
+        "Testes",
+        "Limitações",
+        "Segurança e privacidade"
+      ],
+      "safety": "Use somente as linhas sintéticas fornecidas ou registros autorizados e previamente sanitizados. Revise o repositório antes de publicar; nunca inclua senhas, tokens, dados pessoais, logs de empresa, caminhos de usuário ou IPs internos.",
+      "futureWork": [
+        "Suporte a formatos adicionais usando fixtures sintéticas.",
+        "Exportar CSV depois de validar escaping e campos.",
+        "Comparar regras com logs simulados maiores e relatar falsos positivos."
+      ]
+    },
+    {
+      "id": "network-traffic-investigation",
+      "title": "Network Traffic Investigation",
+      "summary": "Analise uma captura autorizada, descreva conversas e responda a uma pergunta de rede sem atribuição indevida.",
+      "problem": "Transformar tráfego de treinamento em observações verificáveis de DNS, TCP e aplicação.",
+      "context": "Projeto educacional e reproduzível para portfólio júnior. Demonstre raciocínio, testes e limites em vez de alegar experiência profissional.",
+      "level": "Iniciante → intermediário",
+      "estimatedHours": 10,
+      "prerequisites": [
+        "Aula de redes e filtros básicos do Wireshark",
+        "Captura de treinamento fornecida pelo Wireshark ou ambiente próprio autorizado"
+      ],
+      "competencies": [
+        "Wireshark",
+        "TCP/IP e DNS",
+        "Timeline e evidência",
+        "Privacidade de captura"
+      ],
+      "technologies": [
+        "Git",
+        "Markdown",
+        "dados sintéticos",
+        "ferramentas gratuitas quando necessárias"
+      ],
+      "requirements": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "architecture": "Arquivo PCAP autorizado → filtros Wireshark → tabela de frames/conversas → relatório sanitizado. Não transmite tráfego nem contém payloads reais no repositório.",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "Definir pergunta e proveniência",
+          "deliverable": "Nota de escopo, origem/licença e hash do arquivo de prática",
+          "acceptance": "A captura é de treinamento/própria; nenhuma captura de terceiros é incluída."
+        },
+        {
+          "id": "inventory",
+          "title": "Inventariar a captura",
+          "deliverable": "Versão da ferramenta, interfaces/protocolos e filtros aplicados",
+          "acceptance": "A análise pode ser repetida e diferencia tráfego observado de inferência."
+        },
+        {
+          "id": "timeline",
+          "title": "Investigar conversas",
+          "deliverable": "Tabela de tempo, endpoint anonimizado, protocolo e observação",
+          "acceptance": "Cada afirmação referencia pacotes/frames e fuso; dados pessoais são removidos."
+        },
+        {
+          "id": "findings",
+          "title": "Validar hipótese",
+          "deliverable": "Duas hipóteses, evidência favorável/contrária e limitações",
+          "acceptance": "Não atribui intenção/identidade e descreve visibilidade ausente, como TLS cifrado."
+        },
+        {
+          "id": "report",
+          "title": "Publicar relatório sanitizado",
+          "deliverable": "Markdown com filtros, findings, limitações e captura redigida",
+          "acceptance": "Outra pessoa reproduz a consulta sem acessar arquivo sensível."
+        }
+      ],
+      "acceptanceCriteria": [
+        "Filtros aplicados estão documentados.",
+        "Uma leitura DNS e uma conexão TCP são explicadas com frame de referência.",
+        "TLS não é tratado como conteúdo legível.",
+        "README remove IPs identificáveis, payloads, cookies, tokens e dados pessoais."
+      ],
+      "safety": "Use apenas captura de laboratório autorizada. PCAP pode conter credenciais, dados pessoais e conteúdo privado; nunca publique a captura sem autorização/licença e sanitização.",
+      "readmeSections": [
+        "Problem and scope",
+        "Environment and prerequisites",
+        "Architecture and data flow",
+        "Installation and usage",
+        "Synthetic example and expected output",
+        "Tests and validation",
+        "Evidence and limitations",
+        "Security and privacy"
+      ],
+      "futureWork": [
+        "Adicionar formatos de dados usando fixtures sintéticas.",
+        "Melhorar testes e documentar falsos positivos.",
+        "Receber revisão por pares antes de publicar."
+      ],
+      "interviewPrompts": [
+        "Como o filtro reduziu a investigação?",
+        "Que evidência liga os frames da timeline?",
+        "O que TLS impede concluir?"
+      ],
+      "starterStructure": [
+        "README.md",
+        "docs/scope.md",
+        "data/sample/",
+        "src/ ou reports/",
+        "tests/",
+        "evidence/README.md"
+      ]
+    },
+    {
+      "id": "mini-soc-home-lab",
+      "title": "Mini SOC Home Lab",
+      "summary": "Monte um laboratório defensivo pequeno ou simulado e demonstre coleta, detecção, triagem e resposta com escopo seguro.",
+      "problem": "Um SOC precisa de telemetria confiável, regra explicável, processo de triagem e recuperação; instalar painel sozinho não demonstra isso.",
+      "context": "Projeto educacional e reproduzível para portfólio júnior. Demonstre raciocínio, testes e limites em vez de alegar experiência profissional.",
+      "level": "Iniciante → intermediário",
+      "estimatedHours": 10,
+      "prerequisites": [
+        "Aula de logs, redes e identidade",
+        "Windows VM própria se optar por Sysmon; ou fixtures sintéticas, sem instalação."
+      ],
+      "competencies": [
+        "Sysmon ou logs sintéticos",
+        "SIEM/Wazuh opcional",
+        "Sigma e ATT&CK",
+        "Runbook e validação"
+      ],
+      "technologies": [
+        "Git",
+        "Markdown",
+        "dados sintéticos",
+        "ferramentas gratuitas quando necessárias"
+      ],
+      "requirements": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "architecture": "Endpoint próprio ou fixture sintética → coletor → SIEM local/opcional → detecção → investigação → runbook. Nunca use tenants ou endpoints de terceiros.",
+      "steps": [
+        {
+          "id": "design",
+          "title": "Desenhar arquitetura e orçamento",
+          "deliverable": "Diagrama de fontes, fluxo, retenção e limite de recursos",
+          "acceptance": "Escolhe telemetria mínima; documenta isolamento e não expõe painel à internet."
+        },
+        {
+          "id": "collect",
+          "title": "Configurar fonte autorizada",
+          "deliverable": "Configuração redigida ou fixture sintética e prova de evento de teste",
+          "acceptance": "Registra fonte, tempo e campos; nenhum evento malicioso real é executado."
+        },
+        {
+          "id": "detect",
+          "title": "Criar regra e hipótese",
+          "deliverable": "Regra Sigma/conceitual com condição, logsource, falsos positivos e mapeamento justificado",
+          "acceptance": "Regra testada com eventos sintéticos positivos e negativos."
+        },
+        {
+          "id": "investigate",
+          "title": "Triar cenário",
+          "deliverable": "Timeline, severidade contextual e decisão explicada",
+          "acceptance": "Fatos e hipóteses separados, sem atribuição baseada só em IOC."
+        },
+        {
+          "id": "recover",
+          "title": "Documentar resposta e lições",
+          "deliverable": "Runbook, revisão da regra e instrução de limpeza do laboratório",
+          "acceptance": "Plano inclui rollback, parada e remoção segura dos dados de teste."
+        }
+      ],
+      "acceptanceCriteria": [
+        "Existe um desenho de arquitetura e fluxo de dados.",
+        "Evento sintético conhecido aparece no coletor.",
+        "Regra diferencia positivos/negativos e tem false positives.",
+        "Runbook cita decisão, responsável, rollback e limpeza.",
+        "Nenhuma VM/painel fica exposto à internet."
+      ],
+      "safety": "Wazuh completo é opcional e pode ultrapassar memória/CPU/armazenamento do PC. Confira requisitos oficiais antes de instalar; use o caminho sintético se não couber. Evite gerar atividade ofensiva e não exponha dashboard ou credenciais.",
+      "readmeSections": [
+        "Problem and scope",
+        "Environment and prerequisites",
+        "Architecture and data flow",
+        "Installation and usage",
+        "Synthetic example and expected output",
+        "Tests and validation",
+        "Evidence and limitations",
+        "Security and privacy"
+      ],
+      "futureWork": [
+        "Adicionar formatos de dados usando fixtures sintéticas.",
+        "Melhorar testes e documentar falsos positivos.",
+        "Receber revisão por pares antes de publicar."
+      ],
+      "interviewPrompts": [
+        "Como a regra trata falso positivo?",
+        "Quais campos faltam para investigação?",
+        "Como limpou/restaurou o laboratório?"
+      ],
+      "starterStructure": [
+        "README.md",
+        "docs/scope.md",
+        "data/sample/",
+        "src/ ou reports/",
+        "tests/",
+        "evidence/README.md"
+      ]
+    },
+    {
+      "id": "linux-hardening-audit",
+      "title": "Linux Hardening Audit",
+      "summary": "Compare uma VM Linux própria com baseline declarado e registre divergências, prioridade e validação reversível.",
+      "problem": "Configurações de segurança variam por distribuição e finalidade; auditoria sem contexto pode recomendar controles incompatíveis.",
+      "context": "Projeto educacional e reproduzível para portfólio júnior. Demonstre raciocínio, testes e limites em vez de alegar experiência profissional.",
+      "level": "Iniciante → intermediário",
+      "estimatedHours": 10,
+      "prerequisites": [
+        "Aulas Linux e hardening",
+        "VM descartável própria; relatório sintético se não houver VM."
+      ],
+      "competencies": [
+        "Linux e permissões",
+        "CIS/NIST como referências",
+        "Menor privilégio",
+        "Mudança e rollback"
+      ],
+      "technologies": [
+        "Git",
+        "Markdown",
+        "dados sintéticos",
+        "ferramentas gratuitas quando necessárias"
+      ],
+      "requirements": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "architecture": "VM própria → inventário somente leitura → comparação com baseline → achados priorizados → plano reversível. Evidências são sanitizadas; não há auto-remediação.",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "Definir ativo e baseline",
+          "deliverable": "README com versão, finalidade, baseline/versão e exclusões",
+          "acceptance": "Fonte de referência é nomeada; versão da distribuição registrada."
+        },
+        {
+          "id": "inventory",
+          "title": "Coletar estado somente leitura",
+          "deliverable": "Tabela de serviços/contas/atualização/permissões",
+          "acceptance": "Comandos são somente leitura ou usados numa cópia descartável, com saída sanitizada."
+        },
+        {
+          "id": "prioritize",
+          "title": "Avaliar divergências",
+          "deliverable": "Matriz de risco com exposição, impacto, confiança e dependências",
+          "acceptance": "Prioridade considera contexto e limitações; não confunde score com risco total."
+        },
+        {
+          "id": "change",
+          "title": "Propor correção reversível",
+          "deliverable": "Plano antes/depois, aprovação, teste e rollback",
+          "acceptance": "Não altera produção; valida disponibilidade e função após mudança."
+        },
+        {
+          "id": "report",
+          "title": "Entregar auditoria",
+          "deliverable": "Relatório de findings e recomendações",
+          "acceptance": "Cada recomendação tem evidência, responsável sugerido e critério de revalidação."
+        }
+      ],
+      "acceptanceCriteria": [
+        "Versão de SO e baseline são explícitas.",
+        "Achados têm evidência e impacto contextual.",
+        "Mudança proposta inclui validação e rollback.",
+        "Relatório não alega certificação ou conformidade total."
+      ],
+      "safety": "Nunca execute comandos de hardening em equipamento de trabalho/produção sem autorização e change control. Remova nomes, IPs internos e caminhos pessoais antes de publicar.",
+      "readmeSections": [
+        "Problem and scope",
+        "Environment and prerequisites",
+        "Architecture and data flow",
+        "Installation and usage",
+        "Synthetic example and expected output",
+        "Tests and validation",
+        "Evidence and limitations",
+        "Security and privacy"
+      ],
+      "futureWork": [
+        "Adicionar formatos de dados usando fixtures sintéticas.",
+        "Melhorar testes e documentar falsos positivos.",
+        "Receber revisão por pares antes de publicar."
+      ],
+      "interviewPrompts": [
+        "Como escolheu o baseline?",
+        "Qual achado priorizou e por quê?",
+        "Que função poderia quebrar com a mudança?"
+      ],
+      "starterStructure": [
+        "README.md",
+        "docs/scope.md",
+        "data/sample/",
+        "src/ ou reports/",
+        "tests/",
+        "evidence/README.md"
+      ]
+    },
+    {
+      "id": "incident-response-case",
+      "title": "Incident Response Investigation",
+      "summary": "Construa uma timeline e relatório de resposta a um caso fictício, distinguindo observação, hipótese, decisão e recuperação.",
+      "problem": "Relatórios de incidente precisam ser auditáveis e úteis para decisão mesmo quando a evidência é incompleta.",
+      "context": "Projeto educacional e reproduzível para portfólio júnior. Demonstre raciocínio, testes e limites em vez de alegar experiência profissional.",
+      "level": "Iniciante → intermediário",
+      "estimatedHours": 10,
+      "prerequisites": [
+        "Aulas Python/logs e DFIR",
+        "Conjunto sintético do projeto ou laboratórios locais."
+      ],
+      "competencies": [
+        "Análise de logs",
+        "NIST SP 800-61 Rev. 3",
+        "Procedência e timeline",
+        "Comunicação técnica"
+      ],
+      "technologies": [
+        "Git",
+        "Markdown",
+        "dados sintéticos",
+        "ferramentas gratuitas quando necessárias"
+      ],
+      "requirements": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "architecture": "Fixtures sintéticas → normalização rastreável → timeline → análise com NIST → plano e relatório pós-incidente. Nenhum log real ou dado de terceiro.",
+      "steps": [
+        {
+          "id": "prepare",
+          "title": "Registrar escopo e hipótese inicial",
+          "deliverable": "Termo didático com pergunta, ativo fictício e limites",
+          "acceptance": "Define responsabilidades e evita dados reais."
+        },
+        {
+          "id": "preserve",
+          "title": "Documentar proveniência",
+          "deliverable": "Manifesto dos arquivos sintéticos, origem, hash opcional e cópias de trabalho",
+          "acceptance": "Original de treinamento é preservado; transformação é registrada."
+        },
+        {
+          "id": "timeline",
+          "title": "Correlacionar eventos",
+          "deliverable": "Timeline normalizada com UTC, fonte e fuso original",
+          "acceptance": "Conflitos de relógio e eventos sem timestamp ficam visíveis."
+        },
+        {
+          "id": "respond",
+          "title": "Decidir contenção/recuperação",
+          "deliverable": "Árvore de decisão com autorização, impacto, evidência e rollback",
+          "acceptance": "Ação é proposta para cenário, não executada em sistema real."
+        },
+        {
+          "id": "lessons",
+          "title": "Produzir relatório pós-incidente",
+          "deliverable": "Resumo executivo, evidência, hipótese, lacunas e ações futuras",
+          "acceptance": "Distingue fatos de inferências e comunica confiança/limitações."
+        }
+      ],
+      "acceptanceCriteria": [
+        "Timeline contém fonte, horário/fuso e transformação.",
+        "Conclusões citam evento que as sustenta.",
+        "Decisões de resposta consideram impacto e autorização.",
+        "Relatório informa lacunas e não atribui identidade sem prova."
+      ],
+      "safety": "Amostras são sintéticas. Não colete ou publique logs reais; siga política de retenção e resposta da organização em contexto profissional.",
+      "readmeSections": [
+        "Problem and scope",
+        "Environment and prerequisites",
+        "Architecture and data flow",
+        "Installation and usage",
+        "Synthetic example and expected output",
+        "Tests and validation",
+        "Evidence and limitations",
+        "Security and privacy"
+      ],
+      "futureWork": [
+        "Adicionar formatos de dados usando fixtures sintéticas.",
+        "Melhorar testes e documentar falsos positivos.",
+        "Receber revisão por pares antes de publicar."
+      ],
+      "interviewPrompts": [
+        "Como manteve proveniência?",
+        "O que mudaria sua hipótese?",
+        "Por que uma decisão de contenção poderia afetar evidências?"
+      ],
+      "starterStructure": [
+        "README.md",
+        "docs/scope.md",
+        "data/sample/",
+        "src/ ou reports/",
+        "tests/",
+        "evidence/README.md"
+      ]
+    },
+    {
+      "id": "cloud-iam-review",
+      "title": "Cloud IAM Security Review",
+      "summary": "Revise políticas IAM em JSON/YAML sintético e modele menor privilégio sem criar uma conta ou recurso cobrado.",
+      "problem": "Permissões amplas ampliam impacto potencial; avaliação exige conhecer tarefa, serviço, política efetiva e controles herdados.",
+      "context": "Projeto educacional e reproduzível para portfólio júnior. Demonstre raciocínio, testes e limites em vez de alegar experiência profissional.",
+      "level": "Iniciante → intermediário",
+      "estimatedHours": 10,
+      "prerequisites": [
+        "Aula Cloud Security",
+        "Amostras sintéticas deste repositório; conta cloud não é requisito."
+      ],
+      "competencies": [
+        "IAM e JSON",
+        "Responsabilidade compartilhada",
+        "Logging e custo",
+        "Threat modeling"
+      ],
+      "technologies": [
+        "Git",
+        "Markdown",
+        "dados sintéticos",
+        "ferramentas gratuitas quando necessárias"
+      ],
+      "requirements": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "architecture": "Política sintética → análise de principal/ação/recurso/condição → proposta de menor privilégio → validação apenas em sandbox autorizada. Não provisiona infraestrutura.",
+      "steps": [
+        {
+          "id": "model",
+          "title": "Definir tarefa e principal fictício",
+          "deliverable": "Modelo de ameaça, ativo e fluxo de autorização",
+          "acceptance": "Tarefa e recurso são inventados, sem nomes/chaves reais."
+        },
+        {
+          "id": "inspect",
+          "title": "Revisar política de exemplo",
+          "deliverable": "Tabela principal/ação/recurso/condição",
+          "acceptance": "Permissões curinga são identificadas sem afirmar exploração."
+        },
+        {
+          "id": "minimize",
+          "title": "Propor política restrita",
+          "deliverable": "Versão anotada e justificativa por ação/recurso",
+          "acceptance": "A proposta é conceitual até teste em sandbox autorizada."
+        },
+        {
+          "id": "audit",
+          "title": "Planejar logs e validação",
+          "deliverable": "Matriz de evento, retenção, custo e alerta",
+          "acceptance": "Inclui limite de custo e revogação de credencial se teste for aprovado."
+        },
+        {
+          "id": "publish",
+          "title": "Escrever revisão final",
+          "deliverable": "README com desenho, findings, alternativa e limites",
+          "acceptance": "Sem credenciais, conta IDs ou screenshots sensíveis."
+        }
+      ],
+      "acceptanceCriteria": [
+        "Tarefa e recursos necessários estão claros.",
+        "Política proposta explica condição/ação/recurso.",
+        "Logging e custos são considerados.",
+        "Nenhuma chave/account ID pessoal é publicada."
+      ],
+      "safety": "Nenhuma credencial é necessária. Exercício não cria infraestrutura. Se optar por teste real futuramente, use sandbox, orçamento/limite, privilégio mínimo e revogue acesso; custos podem ocorrer.",
+      "readmeSections": [
+        "Problem and scope",
+        "Environment and prerequisites",
+        "Architecture and data flow",
+        "Installation and usage",
+        "Synthetic example and expected output",
+        "Tests and validation",
+        "Evidence and limitations",
+        "Security and privacy"
+      ],
+      "futureWork": [
+        "Adicionar formatos de dados usando fixtures sintéticas.",
+        "Melhorar testes e documentar falsos positivos.",
+        "Receber revisão por pares antes de publicar."
+      ],
+      "interviewPrompts": [
+        "Como definiu o principal?",
+        "Que condição ficou fora do exemplo?",
+        "Como validaria a política sem afetar produção?"
+      ],
+      "starterStructure": [
+        "README.md",
+        "docs/scope.md",
+        "data/sample/",
+        "src/ ou reports/",
+        "tests/",
+        "evidence/README.md"
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,4 @@
+2026-02-12T09:00:03Z sshd[2801]: Failed password for invalid user guest from 192.0.2.44 port 50321 ssh2
+2026-02-12T09:00:11Z sshd[2802]: Failed password for invalid user guest from 192.0.2.44 port 50322 ssh2
+2026-02-12T09:04:17Z sshd[2810]: Accepted publickey for analyst from 192.0.2.15 port 51001 ssh2
+

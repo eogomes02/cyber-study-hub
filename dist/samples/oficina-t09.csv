@@ -1,0 +1,6 @@
+ID,Observação
+A,TCP destino 443
+B,IP 192.0.2.1
+C,UDP destino 53
+D,TCP sem porta
+

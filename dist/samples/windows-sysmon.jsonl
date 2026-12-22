@@ -1,0 +1,4 @@
+{"UtcTime":"2026-11-01 09:10:00.000","EventID":1,"Computer":"TRAINING-VM","Image":"C:\\Windows\\System32\\whoami.exe","ParentImage":"C:\\Windows\\explorer.exe","CommandLine":"whoami.exe","User":"LAB\\Learner","ProcessGuid":"{SYNTHETIC-0001}"}
+{"UtcTime":"2026-11-01 09:10:04.000","EventID":3,"Computer":"TRAINING-VM","Image":"C:\\Windows\\System32\\whoami.exe","DestinationIp":"192.0.2.53","DestinationPort":53,"Protocol":"udp","ProcessGuid":"{SYNTHETIC-0001}"}
+{"UtcTime":"2026-11-01 09:10:10.000","EventID":1,"Computer":"TRAINING-VM","Image":"C:\\Windows\\System32\\notepad.exe","ParentImage":"C:\\Windows\\explorer.exe","CommandLine":"notepad.exe","User":"LAB\\Learner","ProcessGuid":"{SYNTHETIC-0002}"}
+
